@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Airport Greeter | Suvarnabhumi Airport Volunteer Guide</title>
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Prompt -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Prompt"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              primary: '#D97706',   /* Rich Amber 600 - High contrast with white text */
+              dark: '#B45309',      /* Deep Amber 700 - Hover & active emphasis */
+              light: '#FEF3C7',     /* Warm Amber 100 - Soft active highlights */
+              accent: '#FACC15',    /* Bright Sunflower Yellow 400 - Accents & badges */
+              bg: '#FFFDF5',        /* Warm Ivory/Cream Tint - Clean page background */
+              text: '#291D0A',      /* Deep Espresso/Amber-Black - High legibility */
+              muted: '#78664A'      /* Warm Earthy Muted Text */
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', 'Prompt', sans-serif;
+      background-color: #FFFDF5;
+      color: #291D0A;
+    }
+    .accordion-content {
+      transition: max-height 0.3s ease-out, opacity 0.3s ease-out;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+    }
+    .accordion-item.active .accordion-content {
+      max-height: 500px;
+      opacity: 1;
+    }
+    .accordion-item.active .accordion-icon {
+      transform: rotate(180deg);
+    }
+    /* Hide scrollbar for horizontal tabs */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-brand-primary selection:text-white">
+
+  <!-- ==================== MOBILE & TABLET TOP HEADER ==================== -->
+  <header class="xl:hidden fixed top-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-b border-amber-200/70 px-4 sm:px-6 h-16 flex items-center justify-between shadow-2xs">
+    <button onclick="switchSection('home')" class="flex items-center gap-3 text-left cursor-pointer">
+      <div class="relative w-9 h-9 rounded-xl bg-brand-primary text-white flex items-center justify-center font-bold text-lg shadow-xs">
+        <i data-lucide="hand-heart" class="w-5 h-5"></i>
+        <span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-brand-accent text-brand-text flex items-center justify-center shadow-xs border border-white">
+          <i data-lucide="plane" class="w-2.5 h-2.5"></i>
+        </span>
+      </div>
+      <div>
+        <div class="font-bold text-sm text-brand-text leading-tight">Airport Greeter</div>
+        <div class="text-[10px] font-semibold tracking-wider text-amber-700/70 uppercase">BANGKOK • BKK</div>
+      </div>
+    </button>
+
+    <!-- Mobile & Tablet Language Toggle -->
+    <div class="flex items-center bg-amber-50 p-1 rounded-xl border border-amber-200/80">
+      <button onclick="setLanguage('en')" id="mob-lang-en" class="px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer">EN</button>
+      <button onclick="setLanguage('th')" id="mob-lang-th" class="px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer">TH</button>
+    </div>
+  </header>
+
+  <!-- ==================== MOBILE & TABLET BOTTOM APP NAVIGATION BAR ==================== -->
+  <nav class="xl:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-t border-amber-200/80 px-1 sm:px-4 h-[70px] flex items-center justify-around shadow-[0_-4px_20px_-6px_rgba(217,119,6,0.12)]">
+    <button onclick="switchSection('home')" data-section="home" class="bottom-nav-item flex-1 flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-brand-primary transition-all cursor-pointer">
+      <div class="nav-pill px-3.5 py-1 rounded-full bg-brand-light transition-colors">
+        <i data-lucide="home" class="w-5 h-5"></i>
+      </div>
+      <span class="text-[11px] font-bold tracking-tight" data-i18n="shortMenuHome">Home</span>
+    </button>
+
+    <button onclick="switchSection('schedule')" data-section="schedule" class="bottom-nav-item flex-1 flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-slate-500 hover:text-brand-text transition-all cursor-pointer">
+      <div class="nav-pill px-3.5 py-1 rounded-full bg-transparent transition-colors">
+        <i data-lucide="calendar-check" class="w-5 h-5"></i>
+      </div>
+      <span class="text-[11px] font-medium tracking-tight" data-i18n="shortMenuSchedule">Schedule</span>
+    </button>
+
+    <button onclick="switchSection('faq')" data-section="faq" class="bottom-nav-item flex-1 flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-slate-500 hover:text-brand-text transition-all cursor-pointer">
+      <div class="nav-pill px-3.5 py-1 rounded-full bg-transparent transition-colors">
+        <i data-lucide="help-circle" class="w-5 h-5"></i>
+      </div>
+      <span class="text-[11px] font-medium tracking-tight" data-i18n="shortMenuFaq">FAQ</span>
+    </button>
+
+    <button onclick="switchSection('venue')" data-section="venue" class="bottom-nav-item flex-1 flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-slate-500 hover:text-brand-text transition-all cursor-pointer">
+      <div class="nav-pill px-3.5 py-1 rounded-full bg-transparent transition-colors">
+        <i data-lucide="building-2" class="w-5 h-5"></i>
+      </div>
+      <span class="text-[11px] font-medium tracking-tight" data-i18n="shortMenuVenue">Venue</span>
+    </button>
+
+    <button onclick="switchSection('contact')" data-section="contact" class="bottom-nav-item flex-1 flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-slate-500 hover:text-brand-text transition-all cursor-pointer">
+      <div class="nav-pill px-3.5 py-1 rounded-full bg-transparent transition-colors">
+        <i data-lucide="phone-call" class="w-5 h-5"></i>
+      </div>
+      <span class="text-[11px] font-medium tracking-tight" data-i18n="shortMenuContact">Contact</span>
+    </button>
+  </nav>
+
+  <!-- ==================== LEFT FIXED SIDEBAR (DESKTOP ONLY) ==================== -->
+  <aside id="sidebar" class="hidden xl:flex fixed top-0 left-0 bottom-0 z-50 w-64 bg-white border-r border-amber-200/70 flex-col justify-between">
+    
+    <div class="p-6">
+      <!-- Brand Header -->
+      <div class="flex items-center justify-between mb-8">
+        <button onclick="switchSection('home')" class="flex items-center gap-3.5 group text-left cursor-pointer">
+          <div class="relative w-11 h-11 rounded-2xl bg-brand-primary text-white flex items-center justify-center font-bold text-2xl shadow-sm group-hover:bg-brand-dark transition-colors">
+            <i data-lucide="hand-heart" class="w-6 h-6"></i>
+            <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-brand-accent text-brand-text flex items-center justify-center shadow-sm border-2 border-white">
+              <i data-lucide="sparkles" class="w-3 h-3 stroke-[2.5]"></i>
+            </span>
+          </div>
+          <div>
+            <div class="font-bold text-base text-brand-text leading-tight">Airport Greeter</div>
+            <div class="text-[11px] font-semibold tracking-widest text-amber-700/70 uppercase mt-0.5">BANGKOK • BKK</div>
+          </div>
+        </button>
+      </div>
+
+      <!-- Menu Group Title -->
+      <div class="text-[11px] font-bold tracking-wider text-amber-800/60 uppercase px-3 mb-3" data-i18n="sidebarGuideLabel">
+        GREETER GUIDE
+      </div>
+
+      <!-- 5 Navigation Items -->
+      <nav class="space-y-1.5" id="sidebarNav">
+        <button type="button" data-section="home" onclick="switchSection('home')" class="nav-item w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold transition-all bg-brand-light text-brand-dark cursor-pointer">
+          <div class="flex items-center gap-3">
+            <i data-lucide="home" class="w-4 h-4"></i>
+            <span data-i18n="menuHome">Home</span>
+          </div>
+          <span class="nav-dot w-1.5 h-1.5 rounded-full bg-brand-primary"></span>
+        </button>
+
+        <button type="button" data-section="schedule" onclick="switchSection('schedule')" class="nav-item w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-medium text-slate-600 hover:bg-amber-50/70 hover:text-brand-text transition-all cursor-pointer">
+          <div class="flex items-center gap-3">
+            <i data-lucide="calendar-check" class="w-4 h-4"></i>
+            <span data-i18n="menuSchedule">Greeter Schedule</span>
+          </div>
+          <span class="nav-dot w-1.5 h-1.5 rounded-full bg-brand-primary hidden"></span>
+        </button>
+
+        <button type="button" data-section="faq" onclick="switchSection('faq')" class="nav-item w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-medium text-slate-600 hover:bg-amber-50/70 hover:text-brand-text transition-all cursor-pointer">
+          <div class="flex items-center gap-3">
+            <i data-lucide="help-circle" class="w-4 h-4"></i>
+            <span data-i18n="menuFaq">Greeter FAQ</span>
+          </div>
+          <span class="nav-dot w-1.5 h-1.5 rounded-full bg-brand-primary hidden"></span>
+        </button>
+
+        <button type="button" data-section="venue" onclick="switchSection('venue')" class="nav-item w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-medium text-slate-600 hover:bg-amber-50/70 hover:text-brand-text transition-all cursor-pointer">
+          <div class="flex items-center gap-3">
+            <i data-lucide="building-2" class="w-4 h-4"></i>
+            <span data-i18n="menuVenue">Venue Guide</span>
+          </div>
+          <span class="nav-dot w-1.5 h-1.5 rounded-full bg-brand-primary hidden"></span>
+        </button>
+
+        <button type="button" data-section="contact" onclick="switchSection('contact')" class="nav-item w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-medium text-slate-600 hover:bg-amber-50/70 hover:text-brand-text transition-all cursor-pointer">
+          <div class="flex items-center gap-3">
+            <i data-lucide="phone-call" class="w-4 h-4"></i>
+            <span data-i18n="menuContact">Contact</span>
+          </div>
+          <span class="nav-dot w-1.5 h-1.5 rounded-full bg-brand-primary hidden"></span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Bottom Language Switcher -->
+    <div class="p-6 border-t border-amber-100">
+      <div class="text-[11px] font-bold tracking-wider text-amber-800/60 uppercase mb-3" data-i18n="languageLabel">
+        LANGUAGE
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <button id="lang-en" onclick="setLanguage('en')" class="py-2 px-3 rounded-xl text-xs font-bold border transition-all cursor-pointer">
+          EN
+        </button>
+        <button id="lang-th" onclick="setLanguage('th')" class="py-2 px-3 rounded-xl text-xs font-bold border transition-all cursor-pointer">
+          TH
+        </button>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main class="xl:pl-64 pt-16 pb-24 xl:pt-0 xl:pb-10 min-h-screen">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 lg:px-10 py-6 lg:py-10">
+
+      <!-- ==================== 1. HOME SECTION ==================== -->
+      <section id="home" class="app-section space-y-8">
+        
+        <!-- Hero Banner Card -->
+        <div class="bg-white rounded-3xl shadow-xs border border-amber-200/70 overflow-hidden grid grid-cols-1 xl:grid-cols-12">
+          
+          <!-- Left Text Column -->
+          <div class="xl:col-span-6 p-7 sm:p-10 xl:p-12 flex flex-col justify-center">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-light text-brand-dark text-xs font-bold tracking-wider uppercase mb-4 w-fit">
+              <i data-lucide="sun" class="w-3.5 h-3.5 text-brand-primary"></i>
+              <span data-i18n="heroEyebrow">BANGKOK • SUVARNABHUMI (BKK)</span>
+            </div>
+            <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-brand-text tracking-tight leading-tight mb-4" data-i18n="heroTitle">
+              Airport Greeter
+            </h1>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-8 max-w-md" data-i18n="heroDesc">
+              All the essential information for Airport Greeter volunteers—welcome schedules, gate assignments, and passenger guidance in one warm, sunny place.
+            </p>
+            <div class="flex flex-wrap items-center gap-3">
+              <button type="button" onclick="switchSection('schedule')" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-brand-primary hover:bg-brand-dark text-white font-semibold text-sm shadow-sm transition-all cursor-pointer">
+                <i data-lucide="calendar-check" class="w-4 h-4"></i>
+                <span data-i18n="heroCtaBtn">Greeter schedule</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Welcoming Staff Image Column -->
+          <div class="xl:col-span-6 relative min-h-[260px] sm:min-h-[340px] bg-amber-50">
+            <img 
+              src="https://i.postimg.cc/02Mx5hbv/Gemini-Generated-Image-x3nltjx3nltjx3nl.jpg" 
+              alt="Suvarnabhumi Airport Greeter Team" 
+              onerror="this.onerror=null; this.src='https://placehold.co/900x600/FEF3C7/D97706?text=Suvarnabhumi+Airport+Greeter';"
+              class="w-full h-full object-cover object-center"
+            />
+            <!-- Warm golden tint overlay & gradient blend on left edge for desktop -->
+            <div class="absolute inset-0 bg-amber-500/5 pointer-events-none"></div>
+            <div class="hidden xl:block absolute inset-y-0 left-0 w-12 bg-gradient-to-r from-white to-transparent"></div>
+          </div>
+        </div>
+
+        <!-- Quick Access Section -->
+        <div>
+          <h2 class="text-lg font-bold text-brand-text mb-4" data-i18n="quickAccessTitle">Quick access</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            
+            <!-- Card 1: Greeter Schedule -->
+            <button type="button" onclick="switchSection('schedule')" class="group text-left bg-white p-6 rounded-2xl border border-amber-200/70 shadow-2xs hover:shadow-md hover:border-brand-primary/50 transition-all cursor-pointer">
+              <div class="w-11 h-11 rounded-xl bg-brand-light text-brand-dark flex items-center justify-center mb-5 group-hover:bg-brand-primary group-hover:text-white transition-colors">
+                <i data-lucide="calendar-clock" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-bold text-base text-brand-text mb-1" data-i18n="qa1Title">Greeter Schedule</h3>
+              <p class="text-xs text-slate-500 leading-relaxed" data-i18n="qa1Desc">Search your shift time & greeting teammates on duty.</p>
+            </button>
+
+            <!-- Card 2: Greeter FAQ -->
+            <button type="button" onclick="switchSection('faq')" class="group text-left bg-white p-6 rounded-2xl border border-amber-200/70 shadow-2xs hover:shadow-md hover:border-brand-primary/50 transition-all cursor-pointer">
+              <div class="w-11 h-11 rounded-xl bg-brand-light text-brand-dark flex items-center justify-center mb-5 group-hover:bg-brand-primary group-hover:text-white transition-colors">
+                <i data-lucide="help-circle" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-bold text-base text-brand-text mb-1" data-i18n="qa2Title">Greeter FAQ</h3>
+              <p class="text-xs text-slate-500 leading-relaxed" data-i18n="qa2Desc">Welcome etiquette, dress code & passenger help.</p>
+            </button>
+
+            <!-- Card 4: Venue Guide -->
+            <button type="button" onclick="switchSection('venue')" class="group text-left bg-white p-6 rounded-2xl border border-amber-200/70 shadow-2xs hover:shadow-md hover:border-brand-primary/50 transition-all cursor-pointer">
+              <div class="w-11 h-11 rounded-xl bg-yellow-100 text-amber-800 flex items-center justify-center mb-5 group-hover:bg-brand-accent group-hover:text-brand-text transition-colors">
+                <i data-lucide="building-2" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-bold text-base text-brand-text mb-1" data-i18n="qa3Title">Venue Guide</h3>
+              <p class="text-xs text-slate-500 leading-relaxed" data-i18n="qa3Desc">Terminal floors (B to 4), arrival gates & facilities.</p>
+            </button>
+
+            <!-- Card 5: Contact -->
+            <button type="button" onclick="switchSection('contact')" class="group text-left bg-white p-6 rounded-2xl border border-amber-200/70 shadow-2xs hover:shadow-md hover:border-brand-primary/50 transition-all cursor-pointer">
+              <div class="w-11 h-11 rounded-xl bg-brand-light text-brand-dark flex items-center justify-center mb-5 group-hover:bg-brand-primary group-hover:text-white transition-colors">
+                <i data-lucide="phone-call" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-bold text-base text-brand-text mb-1" data-i18n="qa4Title">Contact</h3>
+              <p class="text-xs text-slate-500 leading-relaxed" data-i18n="qa4Desc">Supervisors & Greeter Keyman phone numbers.</p>
+            </button>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 2. GREETER SCHEDULE SECTION ==================== -->
+      <section id="schedule" class="app-section hidden bg-white rounded-3xl p-6 sm:p-8 lg:p-10 border border-amber-200/70 shadow-2xs">
+        <div class="mb-6">
+          <span class="text-xs font-bold tracking-wider text-brand-primary uppercase" data-i18n="secScheduleTag">GREETER ROSTER</span>
+          <h2 class="text-2xl font-bold text-brand-text mt-1" data-i18n="secScheduleTitle">Greeter Duty Schedule</h2>
+          <p class="text-sm text-slate-600 mt-1" data-i18n="secScheduleDesc">Search your name to view your assigned shift, greeting zone, and fellow Greeter teammates.</p>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="bg-brand-bg border border-amber-200/60 p-4 rounded-2xl mb-6">
+          <div class="relative">
+            <i data-lucide="search" class="w-4 h-4 text-amber-700/60 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input 
+              type="text" 
+              id="scheduleSearch" 
+              oninput="renderSchedule()"
+              placeholder="Search Greeter or Keyman name e.g. Ando, Pongwanich, Vidal..." 
+              class="w-full pl-10 pr-9 py-3 bg-white border border-amber-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-primary focus:border-transparent"
+            />
+            <button id="clearSearchBtn" onclick="clearScheduleSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer">
+              <i data-lucide="x-circle" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Initial Prompt State (Before Searching) -->
+        <div id="scheduleInitial" class="text-center py-12 bg-brand-bg rounded-2xl border border-dashed border-amber-300">
+          <div class="w-12 h-12 rounded-2xl bg-brand-light text-brand-dark flex items-center justify-center mx-auto mb-3">
+            <i data-lucide="search" class="w-6 h-6"></i>
+          </div>
+          <p class="font-bold text-base text-brand-text" data-i18n="initialSearchTitle">ค้นหารายชื่ออาสาสมัคร Greeter</p>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1" data-i18n="initialSearchSub">พิมพ์ชื่อหรือนามสกุลในช่องค้นหาด้านบนเพื่อดูวัน เวลาเข้างาน และเพื่อนร่วมทีม</p>
+        </div>
+
+        <!-- Schedule Cards Grid -->
+        <div id="scheduleGrid" class="hidden grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="scheduleEmpty" class="hidden text-center py-10 bg-brand-bg rounded-2xl border border-dashed border-amber-300">
+          <i data-lucide="user-x" class="w-9 h-9 text-amber-600/70 mx-auto mb-2"></i>
+          <p class="font-bold text-sm text-brand-text" data-i18n="noResultTitle">No matching Greeter found</p>
+          <p class="text-xs text-slate-500 mt-1" data-i18n="noResultSub">Try checking the spelling or search with another name.</p>
+        </div>
+      </section>
+
+      <!-- ==================== 3. FAQ SECTION ==================== -->
+      <section id="faq" class="app-section hidden bg-white rounded-3xl p-6 sm:p-8 lg:p-10 border border-amber-200/70 shadow-2xs">
+        <div class="mb-6">
+          <span class="text-xs font-bold tracking-wider text-brand-primary uppercase" data-i18n="secFaqTag">GREETER HANDBOOK</span>
+          <h2 class="text-2xl font-bold text-brand-text mt-1" data-i18n="secFaqTitle">Frequently Asked Questions (FAQ)</h2>
+          <p class="text-sm text-slate-600 mt-1" data-i18n="secFaqDesc">Quick answers for welcoming arriving delegates, airport directions, and Greeter guidelines.</p>
+        </div>
+
+        <div id="faqContainer" class="space-y-3">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- ==================== 4. VENUE GUIDE SECTION ==================== -->
+      <section id="venue" class="app-section hidden bg-white rounded-3xl p-6 sm:p-8 lg:p-10 border border-amber-200/70 shadow-2xs">
+        <div class="mb-6">
+          <span class="text-xs font-bold tracking-wider text-brand-primary uppercase" data-i18n="secVenueTag">TERMINAL DIRECTORY</span>
+          <h2 class="text-2xl font-bold text-brand-text mt-1" data-i18n="secVenueTitle">Venue Guide</h2>
+          <p class="text-sm text-slate-600 mt-1" data-i18n="secVenueDesc">Explore facilities, arrival gates, and Greeter meeting points across all 5 floors (Floor B to Floor 4).</p>
+        </div>
+
+        <!-- Floor Tabs -->
+        <div class="flex overflow-x-auto pb-2 mb-6 gap-2 no-scrollbar" id="floorTabs">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Floor Details Card -->
+        <div id="floorDetailCard" class="bg-brand-bg rounded-2xl p-6 border border-amber-200/60">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- ==================== 5. CONTACT SECTION ==================== -->
+      <section id="contact" class="app-section hidden bg-white rounded-3xl p-6 sm:p-8 lg:p-10 border border-amber-200/70 shadow-2xs">
+        <div class="mb-6">
+          <span class="text-xs font-bold tracking-wider text-brand-primary uppercase" data-i18n="secContactTag">COMMAND & SUPPORT</span>
+          <h2 class="text-2xl font-bold text-brand-text mt-1" data-i18n="secContactTitle">Supervisors & Greeter Keyman Contacts</h2>
+          <p class="text-sm text-slate-600 mt-1" data-i18n="secContactDesc">Direct phone numbers for zone Keymen and Greeter coordinators on duty.</p>
+        </div>
+
+        <!-- Contact Cards Grid -->
+        <div id="contactGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Airport Greeter Overseer Bar -->
+        <div class="mt-6 p-5 rounded-2xl bg-brand-light border border-brand-primary/35 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-brand-primary text-white flex items-center justify-center shrink-0">
+              <i data-lucide="user-check" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-brand-dark" data-i18n="overseerRole">Airport Greeter Overseer</span>
+              <h3 class="font-bold text-base text-brand-text mt-0.5" data-i18n="overseerName">Park, Hwan woo</h3>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button 
+              onclick="copyPhone('080-590-5464')" 
+              class="p-2.5 rounded-xl bg-white hover:bg-amber-50 text-amber-900 border border-amber-200 transition-colors cursor-pointer" 
+              title="Copy"
+            >
+              <i data-lucide="copy" class="w-4 h-4"></i>
+            </button>
+            <a href="tel:0805905464" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-primary hover:bg-brand-dark text-white font-bold text-xs sm:text-sm transition-colors shadow-xs">
+              <i data-lucide="phone" class="w-4 h-4"></i>
+              <span>080-590-5464</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="text-center text-xs text-amber-800/60 mt-10 pb-2">
+        <p data-i18n="footerNote">Airport Greeter Volunteer Guide • Suvarnabhumi Airport (BKK)</p>
+      </footer>
+
+    </div>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-20 xl:bottom-5 right-5 z-50 hidden items-center gap-2 bg-brand-text text-white px-4 py-3 rounded-xl shadow-lg text-xs font-medium border border-amber-500/30">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-accent"></i>
+    <span id="toastMsg">Copied!</span>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // Default language set to English ('en'), toggleable to Thai ('th') anytime
+    let currentLang = 'en';
+    let currentFloorId = 'F2';
+    let currentSectionId = 'home';
+
+    // 1. Translations Dictionary (Tailored for Airport Greeter)
+    const i18n = {
+      en: {
+        sidebarGuideLabel: 'GREETER GUIDE',
+        languageLabel: 'LANGUAGE',
+        menuHome: 'Home',
+        menuSchedule: 'Greeter Schedule',
+        menuFaq: 'Greeter FAQ',
+        menuVenue: 'Venue Guide',
+        menuContact: 'Contact',
+        shortMenuHome: 'Home',
+        shortMenuSchedule: 'Schedule',
+        shortMenuFaq: 'FAQ',
+        shortMenuVenue: 'Venue',
+        shortMenuContact: 'Contact',
+        heroEyebrow: 'BANGKOK • SUVARNABHUMI (BKK)',
+        heroTitle: 'Airport Greeter',
+        heroDesc: 'All the essential information for Airport Greeter volunteers—welcome schedules, gate assignments, and passenger guidance in one warm, sunny place.',
+        heroCtaBtn: 'Greeter schedule',
+        quickAccessTitle: 'Quick access',
+        qa1Title: 'Greeter Schedule',
+        qa1Desc: 'Search your shift time & greeting teammates on duty.',
+        qa2Title: 'Greeter FAQ',
+        qa2Desc: 'Welcome etiquette, dress code & passenger help.',
+        qa3Title: 'Venue Guide',
+        qa3Desc: 'Terminal floors (B to 4), arrival gates & facilities.',
+        qa4Title: 'Contact',
+        qa4Desc: 'Supervisors & Greeter Keyman phone numbers.',
+        secScheduleTag: 'GREETER ROSTER • 1–17 DEC 2026',
+        secScheduleTitle: 'Greeter Duty Schedule (45 Shifts)',
+        secScheduleDesc: 'Search your name to view your assigned date, airport (BKK / DMK), shift time, and fellow Greeter teammates.',
+        searchPlaceholder: 'Search Greeter name e.g. Kellogg, Shtoiko, Cardillo, Maneesaeng...',
+        initialSearchTitle: 'Search Greeter Name',
+        initialSearchSub: 'Type a Greeter name above to view assigned dates, airports, shift times, and teammates.',
+        noResultTitle: 'No matching Greeter found',
+        noResultSub: 'Please check the spelling or try searching with another name.',
+        keymenLabel: 'Keyman on duty:',
+        coworkersLabel: 'Greeters on duty:',
+        noVolLabel: 'No additional Greeters',
+        arrivalsNoteLabel: 'Please be at the arrivals hall 30 minutes before the first flight',
+        departuresNoteLabel: 'Departures - helping delegates leaving Thailand',
+        secFaqTag: 'GREETER HANDBOOK',
+        secFaqTitle: 'Frequently Asked Questions (FAQ)',
+        secFaqDesc: 'Quick answers for welcoming arriving delegates, airport directions, and Greeter guidelines.',
+        faqHotelsTitle: 'Delegate Hotels (6 Official Hotels)',
+        faqHotelsDesc: 'List of hotels where Delegates are staying, with quick Google Maps navigation links.',
+        openMapBtn: 'Open Google Maps',
+        secVenueTag: 'TERMINAL DIRECTORY',
+        secVenueTitle: 'Venue Guide',
+        secVenueDesc: 'Explore facilities, arrival gates, and Greeter meeting points across all 5 floors (Floor B to Floor 4).',
+        secContactTag: 'COMMAND & SUPPORT',
+        secContactTitle: 'Supervisors & Greeter Keyman Contacts',
+        secContactDesc: 'Direct phone numbers for zone Keymen and Greeter coordinators on duty.',
+        overseerRole: 'Airport Greeter Overseer',
+        overseerName: 'Park, Hwan woo',
+        footerNote: 'Airport Greeter Volunteer Guide • Suvarnabhumi Airport (BKK)',
+        callBtn: 'Call',
+        copyBtn: 'Copy',
+        copiedToast: 'Phone number copied'
+      },
+      th: {
+        sidebarGuideLabel: 'คู่มืออาสาสมัคร GREETER',
+        languageLabel: 'ภาษา / LANGUAGE',
+        menuHome: 'หน้าแรก (Home)',
+        menuSchedule: 'ตารางปฏิบัติงาน Greeter',
+        menuFaq: 'คำถามที่พบบ่อย (FAQ)',
+        menuVenue: 'ข้อมูลแต่ละชั้น',
+        menuContact: 'ติดต่อผู้ดูแล',
+        shortMenuHome: 'หน้าแรก',
+        shortMenuSchedule: 'ตารางงาน',
+        shortMenuFaq: 'คำถาม',
+        shortMenuVenue: 'แต่ละชั้น',
+        shortMenuContact: 'ติดต่อ',
+        heroEyebrow: 'กรุงเทพฯ • ท่าอากาศยานสุวรรณภูมิ (BKK)',
+        heroTitle: 'Airport Greeter',
+        heroDesc: 'รวมข้อมูลสำคัญทั้งหมดสำหรับอาสาสมัครแผนกต้อนรับสนามบิน (Airport Greeter) ตารางเวร จุดต้อนรับ และแนวทางดูแลผู้โดยสารไว้ในที่เดียว',
+        heroCtaBtn: 'ดูตารางปฏิบัติงาน Greeter',
+        quickAccessTitle: 'ทางลัดเข้าสู่เมนู (Quick access)',
+        qa1Title: 'Greeter Schedule',
+        qa1Desc: 'ค้นหาชื่อ กะเวลาเข้างาน และเพื่อนร่วมทีมต้อนรับ',
+        qa2Title: 'Greeter FAQ',
+        qa2Desc: 'แนวทางการต้อนรับ การแต่งกาย และตอบคำถามผู้โดยสาร',
+        qa3Title: 'Venue Guide',
+        qa3Desc: 'ข้อมูลจุดนัดพบ ประตูทางออก และสิ่งอำนวยความสะดวก 5 ชั้น',
+        qa4Title: 'Contact',
+        qa4Desc: 'รายชื่อและเบอร์โทรติดต่อผู้ดูแลและ Keyman',
+        secScheduleTag: 'ตารางเวรปฏิบัติงาน GREETER • 1–17 ธ.ค. 2026',
+        secScheduleTitle: 'Greeter Duty Schedule (ตารางการทำงาน 45 กะ)',
+        secScheduleDesc: 'พิมพ์ชื่อเพื่อค้นหาวัน สนามบิน (BKK / DMK) เวลาเข้างาน และทีมอาสาสมัคร Greeter ที่ปฏิบัติงานร่วมกัน',
+        searchPlaceholder: 'ค้นหารายชื่อ Greeter เช่น Kellogg, Shtoiko, มณีแสง, ดวงมาลา...',
+        initialSearchTitle: 'ค้นหารายชื่ออาสาสมัคร Greeter',
+        initialSearchSub: 'พิมพ์ชื่อหรือนามสกุลในช่องค้นหาด้านบนเพื่อดูวัน สนามบิน เวลาเข้างาน และเพื่อนร่วมทีม',
+        noResultTitle: 'ไม่พบรายชื่ออาสาสมัครที่ค้นหา',
+        noResultSub: 'กรุณาตรวจสอบตัวสะกด หรือลองค้นหาด้วยชื่ออื่น',
+        keymenLabel: 'Keyman ประจำกะ:',
+        coworkersLabel: 'อาสาสมัคร Greeter ประจำกะ:',
+        noVolLabel: 'ไม่มีอาสาสมัครเพิ่มเติม',
+        arrivalsNoteLabel: 'Arrivals • กรุณามาถึงห้องโถงผู้โดยสารขาเข้าก่อนเที่ยวบินแรก 30 นาที',
+        departuresNoteLabel: 'Departures • ช่วยเหลือและอำลา Delegate เดินทางกลับ',
+        secFaqTag: 'คู่มือปฏิบัติงาน GREETER',
+        secFaqTitle: 'คำถามที่พบบ่อย (FAQ)',
+        secFaqDesc: 'แนวทางการต้อนรับผู้โดยสาร กฎระเบียบการปฏิบัติงาน และข้อมูลบริการในสนามบิน',
+        faqHotelsTitle: 'โรงแรมที่ Delegate พัก (Delegate Hotels)',
+        faqHotelsDesc: 'รายชื่อโรงแรมทั้ง 6 แห่งที่ Delegate เข้าพัก พร้อมปุ่มกดเปิดแผนที่ Google Maps ได้ทันที',
+        openMapBtn: 'เปิด Google Maps',
+        secVenueTag: 'แผนผังอาคารผู้โดยสาร',
+        secVenueTitle: 'Venue Guide (ข้อมูลแต่ละชั้น)',
+        secVenueDesc: 'เลือกดูข้อมูลจุดต้อนรับ ประตูทางออก และสิ่งอำนวยความสะดวกตั้งแต่ชั้น B ถึง ชั้น 4',
+        secContactTag: 'ศูนย์ประสานงาน GREETER',
+        secContactTitle: 'รายชื่อและเบอร์ติดต่อผู้ดูแล & Keyman',
+        secContactDesc: 'ช่องทางติดต่อผู้ดูแลประจำโซนและผู้ประสานงานหลักเมื่อต้องการความช่วยเหลือหน้างาน',
+        overseerRole: 'Airport Greeter Overseer (ผู้ดูแลหลัก)',
+        overseerName: 'Park, Hwan woo',
+        footerNote: 'คู่มืออาสาสมัคร Airport Greeter • ท่าอากาศยานสุวรรณภูมิ (BKK)',
+        callBtn: 'โทรออก',
+        copyBtn: 'คัดลอก',
+        copiedToast: 'คัดลอกเบอร์โทรศัพท์แล้ว'
+      }
+    };
+
+    // 2. Duty Schedule Dataset (45 Shifts from Greeter.pdf - BKK & DMK)
+    const dutyData = [
+      // Tue 1 Dec 2026
+      { dateCode: '1 Dec', dateLabel: 'Tue 1 Dec', airport: 'Suvarnabhumi (BKK)', time: '23:55-01:55 (next day)', type: 'arrivals', keymen: [], volunteers: ['Greene, Kezia', 'Maneesaeng, Anchalee (มณีแสง, อัญชลี)', 'Thongsukh, Oon (ทองสุข, อ่อน)'] },
+
+      // Wed 2 Dec 2026
+      { dateCode: '2 Dec', dateLabel: 'Wed 2 Dec', airport: 'Suvarnabhumi (BKK)', time: '05:45-09:55', type: 'arrivals', keymen: [], volunteers: ['Allen, Michaela', 'Share, Alexander', 'Shtoiko, Veronika'] },
+      { dateCode: '2 Dec', dateLabel: 'Wed 2 Dec', airport: 'Suvarnabhumi (BKK)', time: '10:05-13:50', type: 'arrivals', keymen: [], volunteers: ['Hu, Jenny', 'Kellogg, Taylon', 'Liddell, Lisa', 'Pfrengle, Ruthann', 'Yarbenet, Elizabeth'] },
+      { dateCode: '2 Dec', dateLabel: 'Wed 2 Dec', airport: 'Suvarnabhumi (BKK)', time: '14:30-17:55', type: 'arrivals', keymen: [], volunteers: ['Cardillo, Lidia', 'Fukui, Midori', 'Gaze, DonRay', 'Kellogg, Taylon', 'Pfrengle, Ruthann'] },
+      { dateCode: '2 Dec', dateLabel: 'Wed 2 Dec', airport: 'Suvarnabhumi (BKK)', time: '18:15-20:15', type: 'arrivals', keymen: [], volunteers: ['Cardillo, Lidia', 'Greene, Kezia', 'Sanguanmoo, Kanyawee (สงวนหมู่, กัญญาวีร์)'] },
+      { dateCode: '2 Dec', dateLabel: 'Wed 2 Dec', airport: 'Suvarnabhumi (BKK)', time: '22:20-00:20 (next day)', type: 'arrivals', keymen: [], volunteers: ['Allen, Michaela', 'Maneesaeng, Anchalee (มณีแสง, อัญชลี)', 'Share, Alexander'] },
+
+      // Thu 3 Dec 2026
+      { dateCode: '3 Dec', dateLabel: 'Thu 3 Dec', airport: 'Suvarnabhumi (BKK)', time: '05:45-07:45', type: 'arrivals', keymen: [], volunteers: ['Endo, Asako', 'Endo, Yosuke', 'Ohashi, Masumi', 'Peregrina Perez, Dafne Lucia', 'Supamongkol, Thanyaluck (ศุภมงคล, ธัญลักษณ์)'] },
+      { dateCode: '3 Dec', dateLabel: 'Thu 3 Dec', airport: 'Suvarnabhumi (BKK)', time: '10:15-12:15', type: 'arrivals', keymen: [], volunteers: ['Fukui, Midori', 'Ohashi, Masumi', 'Plastinina, Iulia (პლასტინინა, იულია)', 'Shtoiko, Veronika', 'Yarbenet, Elizabeth'] },
+      { dateCode: '3 Dec', dateLabel: 'Thu 3 Dec', airport: 'Suvarnabhumi (BKK)', time: '12:55-14:55', type: 'arrivals', keymen: [], volunteers: ['Chang, YiShu (張, 怡淑)', 'Sanguanmoo, Kanyawee (สงวนหมู่, กัญญาวีร์)', 'Thongsukh, Oon (ทองสุข, อ่อน)'] },
+      { dateCode: '3 Dec', dateLabel: 'Thu 3 Dec', airport: 'Suvarnabhumi (BKK)', time: '17:55-22:30', type: 'arrivals', keymen: [], volunteers: ['Bondar, Carmen', 'Bondar, Marie', 'Cardillo, Lidia', 'Gaze, DonRay', 'Maneesaeng, Anchalee (มณีแสง, อัญชลี)'] },
+
+      // Fri 4 Dec 2026
+      { dateCode: '4 Dec', dateLabel: 'Fri 4 Dec', airport: 'Suvarnabhumi (BKK)', time: '05:45-09:55', type: 'arrivals', keymen: [], volunteers: ['De La Vega, Maricar', 'Endo, Asako', 'Endo, Yosuke', 'Keskinen, Pinja', 'Williams, Camille'] },
+      { dateCode: '4 Dec', dateLabel: 'Fri 4 Dec', airport: 'Suvarnabhumi (BKK)', time: '10:55-13:00', type: 'arrivals', keymen: [], volunteers: ['Chang, YiShu (張, 怡淑)', 'Fukui, Midori', 'Kellogg, Taylon', 'Peregrina Perez, Dafne Lucia', 'Thongsukh, Oon (ทองสุข, อ่อน)'] },
+      { dateCode: '4 Dec', dateLabel: 'Fri 4 Dec', airport: 'Suvarnabhumi (BKK)', time: '14:20-17:50', type: 'arrivals', keymen: [], volunteers: ['Chang, YiShu (張, 怡淑)', 'Junsiriserm, Dusadee (จุลศิริเสริม, ดุษฎี)', 'Kellogg, Taylon', 'Ohashi, Masumi', 'Plastinina, Iulia (პლასტინინა, იულია)'] },
+      { dateCode: '4 Dec', dateLabel: 'Fri 4 Dec', airport: 'Don Mueang (DMK)', time: '17:00-20:35', type: 'arrivals', keymen: [], volunteers: ['Hu, Jenny', 'Krampulz, Sangduan (ครัมพลูซ์, แสงเดือน)', 'Krampulz, Wilfried (ครัมพลูซ์, วิลฟรีด)'] },
+      { dateCode: '4 Dec', dateLabel: 'Fri 4 Dec', airport: 'Suvarnabhumi (BKK)', time: '17:50-21:00', type: 'arrivals', keymen: [], volunteers: ['Allen, Michaela', 'Junsiriserm, Dusadee (จุลศิริเสริม, ดุษฎี)', 'Maneesaeng, Anchalee (มณีแสง, อัญชลี)', 'Plastinina, Iulia (პლასტინინა, იულია)', 'Supamongkol, Thanyaluck (ศุภมงคล, ธัญลักษณ์)'] },
+      { dateCode: '4 Dec', dateLabel: 'Fri 4 Dec', airport: 'Don Mueang (DMK)', time: '20:35-22:35', type: 'arrivals', keymen: [], volunteers: ['Krampulz, Sangduan (ครัมพลูซ์, แสงเดือน)', 'Krampulz, Wilfried (ครัมพลูซ์, วิลฟรีด)', 'Thongsukh, Oon (ทองสุข, อ่อน)', 'Yarbenet, Elizabeth'] },
+      { dateCode: '4 Dec', dateLabel: 'Fri 4 Dec', airport: 'Suvarnabhumi (BKK)', time: '21:00-01:50 (next day)', type: 'arrivals', keymen: [], volunteers: ['Fujishima, Chawalee', 'Fujishima, Krit', 'Hill, Angie', 'Maneesaeng, Anchalee (มณีแสง, อัญชลี)', 'Nakada, Mayumi', 'Shtoiko, Veronika'] },
+
+      // Mon 14 Dec 2026 (Departures)
+      { dateCode: '14 Dec', dateLabel: 'Mon 14 Dec', airport: 'Suvarnabhumi (BKK)', time: '08:00-10:00', type: 'departures', keymen: ['Lewandowski, Kamila'], volunteers: ['Briggs, Hazel', 'Broadfoot, Julie', 'Jefferson, Jessalyn'] },
+      { dateCode: '14 Dec', dateLabel: 'Mon 14 Dec', airport: 'Suvarnabhumi (BKK)', time: '10:00-12:00', type: 'departures', keymen: [], volunteers: ['Kitada, Reimi', 'Lopez, Rubi', 'Opitz, Doreen', 'Yu, Shida'] },
+      { dateCode: '14 Dec', dateLabel: 'Mon 14 Dec', airport: 'Suvarnabhumi (BKK)', time: '12:00-14:00', type: 'departures', keymen: [], volunteers: ['Adjei-Okyere, Cecilia', 'Adjei-Okyere, Samuel', 'Kellogg, Taylon', 'Lopez, Rubi'] },
+      { dateCode: '14 Dec', dateLabel: 'Mon 14 Dec', airport: 'Suvarnabhumi (BKK)', time: '14:00-16:00', type: 'departures', keymen: [], volunteers: ['De La Vega, Maricar', 'Guerra, Jesus', 'Kellogg, Taylon', 'Schweller, Steven Alan'] },
+      { dateCode: '14 Dec', dateLabel: 'Mon 14 Dec', airport: 'Suvarnabhumi (BKK)', time: '16:00-18:00', type: 'departures', keymen: [], volunteers: ['Cardillo, Lidia', 'De La Vega, Maricar', 'Masuda, Daisuke', 'Masuda, Kazue'] },
+      { dateCode: '14 Dec', dateLabel: 'Mon 14 Dec', airport: 'Suvarnabhumi (BKK)', time: '18:00-20:00', type: 'departures', keymen: [], volunteers: ['Cardillo, Lidia', 'Nagai, Yuna (永井, 佑奈)', 'Shtoiko, Veronika'] },
+      { dateCode: '14 Dec', dateLabel: 'Mon 14 Dec', airport: 'Suvarnabhumi (BKK)', time: '20:00-22:00', type: 'departures', keymen: [], volunteers: ['Lebedová, Sára (และแบะโดวา, ซาร่า)', 'Matsumoto, Mai', 'Shtoiko, Veronika'] },
+
+      // Tue 15 Dec 2026 (Departures)
+      { dateCode: '15 Dec', dateLabel: 'Tue 15 Dec', airport: 'Suvarnabhumi (BKK)', time: '08:00-10:00', type: 'departures', keymen: [], volunteers: ['Boonman, Thitiparn', 'Kellogg, Taylon', 'Roper, Lynda', 'Shtoiko, Veronika'] },
+      { dateCode: '15 Dec', dateLabel: 'Tue 15 Dec', airport: 'Suvarnabhumi (BKK)', time: '10:00-12:00', type: 'departures', keymen: [], volunteers: ['Broadfoot, Julie', 'Green, Akiko', 'Kellogg, Taylon', 'Shtoiko, Veronika'] },
+      { dateCode: '15 Dec', dateLabel: 'Tue 15 Dec', airport: 'Suvarnabhumi (BKK)', time: '12:00-14:00', type: 'departures', keymen: [], volunteers: ['Kellogg, Taylon', 'Shtoiko, Veronika', 'ดวงมาลา, ณัตธิดา', 'เลี่ยวเจริญรัตน์, อนันต์'] },
+      { dateCode: '15 Dec', dateLabel: 'Tue 15 Dec', airport: 'Suvarnabhumi (BKK)', time: '14:00-16:00', type: 'departures', keymen: [], volunteers: ['Born, Andreas', 'Born, Helen', 'Lopez, Rubi', 'Shtoiko, Veronika'] },
+      { dateCode: '15 Dec', dateLabel: 'Tue 15 Dec', airport: 'Suvarnabhumi (BKK)', time: '16:00-18:00', type: 'departures', keymen: [], volunteers: ['Kellogg, Taylon', 'Keskinen, Pinja', 'Shtoiko, Veronika', 'Williams, Camille'] },
+      { dateCode: '15 Dec', dateLabel: 'Tue 15 Dec', airport: 'Suvarnabhumi (BKK)', time: '18:00-20:00', type: 'departures', keymen: [], volunteers: ['Kyaw Gay, Quet Paw', 'Shtoiko, Veronika', 'Wajanaphisut, Saya (วจนะพิสุทธิ์, ศยา)'] },
+      { dateCode: '15 Dec', dateLabel: 'Tue 15 Dec', airport: 'Suvarnabhumi (BKK)', time: '20:00-22:00', type: 'departures', keymen: [], volunteers: ['Greene, Kezia', 'Matsumoto, Mai', 'Sagun, Marjorie Mirasol', 'Shtoiko, Veronika'] },
+
+      // Wed 16 Dec 2026 (Departures)
+      { dateCode: '16 Dec', dateLabel: 'Wed 16 Dec', airport: 'Suvarnabhumi (BKK)', time: '08:00-10:00', type: 'departures', keymen: [], volunteers: ['Adjei-Okyere, Cecilia', 'Adjei-Okyere, Samuel', 'Keskinen, Pinja', 'Williams, Camille'] },
+      { dateCode: '16 Dec', dateLabel: 'Wed 16 Dec', airport: 'Suvarnabhumi (BKK)', time: '10:00-12:00', type: 'departures', keymen: [], volunteers: ['Ito, Chie (อิโตะ, ชิเอะ)', 'Roper, Lynda', 'Shtoiko, Veronika', 'พงษ์พรหม, ดวงทิพย์'] },
+      { dateCode: '16 Dec', dateLabel: 'Wed 16 Dec', airport: 'Suvarnabhumi (BKK)', time: '12:00-14:00', type: 'departures', keymen: [], volunteers: ['Kellogg, Taylon', 'Shtoiko, Veronika', 'ข้ามประเทศ, จาริน', 'แซ่ตั้ง, วันทนา'] },
+      { dateCode: '16 Dec', dateLabel: 'Wed 16 Dec', airport: 'Suvarnabhumi (BKK)', time: '14:00-16:00', type: 'departures', keymen: [], volunteers: ['Ha, Yeongmyeong', 'Im, Hyuk', 'Kellogg, Taylon', 'Shtoiko, Veronika'] },
+      { dateCode: '16 Dec', dateLabel: 'Wed 16 Dec', airport: 'Suvarnabhumi (BKK)', time: '16:00-18:00', type: 'departures', keymen: [], volunteers: ['Kellogg, Taylon', 'Kyaw Gay, Quet Paw', 'Rimando, Jaykris', 'Shtoiko, Veronika'] },
+      { dateCode: '16 Dec', dateLabel: 'Wed 16 Dec', airport: 'Suvarnabhumi (BKK)', time: '18:00-20:00', type: 'departures', keymen: [], volunteers: ['Greene, Kezia', 'Kellogg, Taylon', 'Lopez, Rubi', 'Shtoiko, Veronika'] },
+      { dateCode: '16 Dec', dateLabel: 'Wed 16 Dec', airport: 'Suvarnabhumi (BKK)', time: '20:00-22:00', type: 'departures', keymen: [], volunteers: ['Greene, Kezia', 'Kellogg, Taylon', 'Lopez, Rubi', 'Shtoiko, Veronika'] },
+
+      // Thu 17 Dec 2026 (Departures)
+      { dateCode: '17 Dec', dateLabel: 'Thu 17 Dec', airport: 'Suvarnabhumi (BKK)', time: '08:00-10:00', type: 'departures', keymen: [], volunteers: ['Kellogg, Taylon', 'Nasu, Keiko', 'Nasu, Kiyohito'] },
+      { dateCode: '17 Dec', dateLabel: 'Thu 17 Dec', airport: 'Suvarnabhumi (BKK)', time: '10:00-12:00', type: 'departures', keymen: [], volunteers: ['Kellogg, Taylon', 'Kongo, Hayato', 'Kongo, Satomi'] },
+      { dateCode: '17 Dec', dateLabel: 'Thu 17 Dec', airport: 'Suvarnabhumi (BKK)', time: '12:00-14:00', type: 'departures', keymen: [], volunteers: ['Kellogg, Taylon', 'Maneesaeng, Anchalee (มณีแสง, อัญชลี)', 'Motykhlyayeva, Olga'] },
+      { dateCode: '17 Dec', dateLabel: 'Thu 17 Dec', airport: 'Suvarnabhumi (BKK)', time: '14:00-16:00', type: 'departures', keymen: [], volunteers: ['Born, Andreas', 'Born, Helen', 'Shtoiko, Veronika'] },
+      { dateCode: '17 Dec', dateLabel: 'Thu 17 Dec', airport: 'Suvarnabhumi (BKK)', time: '16:00-18:00', type: 'departures', keymen: [], volunteers: ['Kellogg, Taylon', 'Shtoiko, Veronika', 'Yoshimura, Mai'] },
+      { dateCode: '17 Dec', dateLabel: 'Thu 17 Dec', airport: 'Suvarnabhumi (BKK)', time: '18:00-20:00', type: 'departures', keymen: [], volunteers: ['Lopez, Rubi', 'Shtoiko, Veronika'] },
+      { dateCode: '17 Dec', dateLabel: 'Thu 17 Dec', airport: 'Suvarnabhumi (BKK)', time: '20:00-22:00', type: 'departures', keymen: [], volunteers: ['Lopez, Rubi', 'Sagun, Marjorie Mirasol', 'Shtoiko, Veronika'] }
+    ];
+
+    // 3. FAQ Dataset (Adapted for Airport Greeters)
+    const faqData = [
+      {
+        category: { th: 'Greeter', en: 'Greeter' },
+        icon: 'hand-heart',
+        items: [
+          {
+            q: {
+              th: '1. Greeter ต้องทำอะไรบ้าง',
+              en: '1. What does a Greeter need to do?'
+            },
+            a: {
+              th: 'คอยต้อนรับ Delegate อย่างอบอุ่น',
+              en: 'Warmly welcome arriving Delegates.'
+            }
+          },
+          {
+            q: {
+              th: '2. Greeter ต้องยืนอยู่ที่จุดไหน',
+              en: '2. Where should Greeters stand?'
+            },
+            a: {
+              th: 'จะมีป้ายและ Greeter จะอยู่บริเวณเสา',
+              en: 'Signs will be placed and Greeters will be stationed near the pillars.'
+            }
+          },
+          {
+            q: {
+              th: '3. เราควรทำอย่างไร ถ้ามีคนมาถามว่าเราทำอะไร',
+              en: '3. What should we do if someone asks what we are doing?'
+            },
+            a: {
+              th: 'ตอบอย่างสุภาพว่า เราเป็นพยานพระยะโฮวาและเรามาเพื่อต้อนรับ Delegate ที่จะมาเข้าร่วมการประชุมนานาชาติในวันที่ 11-13 ธันวาคม',
+              en: 'Politely answer that we are Jehovah’s Witnesses and we are here to welcome Delegates attending the International Convention on December 11–13.'
+            }
+          },
+          {
+            q: {
+              th: '4. เราควรประกาศ แจกสิ่งพิมพ์ หรือให้นามบัตรที่สนามบินไหม',
+              en: '4. Should we preach, distribute literature, or hand out contact cards at the airport?'
+            },
+            a: {
+              th: 'ไม่ควร',
+              en: 'No, we should not.'
+            }
+          }
+        ]
+      }
+    ];
+
+    // 3.5 Delegate Hotels Dataset
+    const hotelData = [
+      {
+        id: 1,
+        name: 'Ambassador Hotel Bangkok (Sukhumvit 11)',
+        area: { th: 'ซอยสุขุมวิท 11 • วัฒนา', en: 'Sukhumvit Soi 11 • Watthana' },
+        mapUrl: 'https://maps.app.goo.gl/gNRSyLfoneZquh4k9'
+      },
+      {
+        id: 2,
+        name: 'Mövenpick Hotel Sukhumvit 15 Bangkok',
+        area: { th: 'ซอยสุขุมวิท 15 • วัฒนา', en: 'Sukhumvit Soi 15 • Watthana' },
+        mapUrl: 'https://maps.app.goo.gl/QsvzWLMgFZ1hodPo7'
+      },
+      {
+        id: 3,
+        name: 'DoubleTree by Hilton Hotel Sukhumvit Bangkok (The Hotel Bangkok Sukhumvit 26, Affiliated by Meliá)',
+        area: { th: 'ซอยสุขุมวิท 26 • คลองเตย', en: 'Sukhumvit Soi 26 • Khlong Toei' },
+        mapUrl: 'https://maps.app.goo.gl/EnaaMvDcSBAciZwq8'
+      },
+      {
+        id: 4,
+        name: 'Hilton Sukhumvit Bangkok (The Kasem House Bangkok Hotel, Affiliated by Meliá)',
+        area: { th: 'ซอยสุขุมวิท 24 • คลองเตย', en: 'Sukhumvit Soi 24 • Khlong Toei' },
+        mapUrl: 'https://maps.app.goo.gl/v6VdzuF4uBTc6fV4A'
+      },
+      {
+        id: 5,
+        name: 'Hilton Bangkok Grande Asoke',
+        area: { th: 'สุขุมวิท 21 (อโศก) • วัฒนา', en: 'Sukhumvit 21 (Asoke) • Watthana' },
+        mapUrl: 'https://maps.app.goo.gl/uzhwaZPMnEooTpJF7'
+      },
+      {
+        id: 6,
+        name: 'Montien Hotel Surawong Bangkok',
+        area: { th: 'ถนนสุรวงศ์ • บางรัก', en: 'Surawong Road • Bang Rak' },
+        mapUrl: 'https://maps.app.goo.gl/UDpQnyYSMoyV19Qr5'
+      }
+    ];
+
+    // 4. Venue Guide Dataset (Floors 4, 3, 2, 1, B)
+    const venueData = [
+      {
+        id: 'F4',
+        code: 'Floor 4',
+        badge: { th: 'ผู้โดยสารขาออก / ส่งแขก', en: 'Departures & Farewell' },
+        title: { th: 'ชั้น 4 : ห้องโถงผู้โดยสารขาออก (Departures Hall)', en: 'Floor 4 : Departures & Farewell Hall' },
+        desc: { th: 'เคาน์เตอร์เช็คอินสายการบินต่างๆ จุดอำลาส่ง Delegate เดินทางกลับ จุดตรวจค้น และ VAT Refund', en: 'Airline check-in rows (A–W), Post-Convention Greeter farewell area, security checkpoints, and VAT Refund.' },
+        highlights: [
+          { icon: 'receipt', text: { th: 'จุดประทับตราศุลกากร VAT Refund (บริเวณประตู 10)', en: 'Customs VAT Refund Inspection (Near Gate 10)' } },
+          { icon: 'briefcase', text: { th: 'จุดบริการห่อสัมภาระและฝากกระเป๋า (Left Luggage)', en: 'Baggage Wrapping & Left Luggage Storage' } }
+        ]
+      },
+      {
+        id: 'F3',
+        code: 'Floor 3',
+        badge: { th: 'ร้านอาหารและบริการ', en: 'Dining & Services' },
+        title: { th: 'ชั้น 3 : ศูนย์รวมร้านอาหาร ร้านค้า และจุดนัดพบ', en: 'Floor 3 : Restaurants, Shops & Meeting Points' },
+        desc: { th: 'ชั้นสำหรับพักผ่อน รับประทานอาหาร ร้านสะดวกซื้อ ร้านขายยา และห้องรับรองต่างๆ', en: 'Main dining concourse, convenience stores, pharmacies, airline lounges, and rest areas.' },
+        highlights: [
+          { icon: 'utensils', text: { th: 'ร้านอาหารไทย นานาชาติ และร้านกาแฟตลอดแนวอาคาร', en: 'Thai & International Restaurants and Cafes' } },
+          { icon: 'heart-pulse', text: { th: 'คลินิกเวชกรรมสมิติเวช (เปิดบริการ 24 ชั่วโมง)', en: 'Samitivej Medical Clinic (Open 24 Hours)' } },
+          { icon: 'shopping-bag', text: { th: 'ร้านสะดวกซื้อ (7-Eleven, Boots, Watson) และร้านขายยา', en: 'Convenience Stores & Pharmacies (Boots, Watson)' } }
+        ]
+      },
+      {
+        id: 'F2',
+        code: 'Floor 2',
+        badge: { th: 'จุดต้อนรับหลัก Greeter', en: 'Main Greeter Post' },
+        title: { th: 'ชั้น 2 : ห้องโถงผู้โดยสารขาเข้า (Arrivals Hall)', en: 'Floor 2 : Arrivals Hall & Greeter Post' },
+        desc: { th: 'พื้นที่ปฏิบัติงานหลักของอาสาสมัคร Airport Greeter จุดรับกระเป๋า ศุลกากร ซิมการ์ด และจุดนัดพบโรงแรม', en: 'Primary Airport Greeter duty zone, baggage claim exits, customs, SIM cards, and hotel meeting points.' },
+        highlights: [
+          { icon: 'hand-heart', text: { th: 'จุดยืนต้อนรับหลัก Airport Greeter: บริเวณประตู 8 (Gate 8)', en: 'Main Airport Greeter Post: Near Gate 8' } },
+          { icon: 'smartphone', text: { th: 'บูธจำหน่ายซิมการ์ดและอินเทอร์เน็ต (AIS, True, dtac)', en: 'Tourist SIM Card & Pocket Wi-Fi Booths (AIS, True, dtac)' } },
+          { icon: 'banknote', text: { th: 'จุดแลกเปลี่ยนเงินตราต่างประเทศ (ธนาคารชั้นนำ)', en: 'Foreign Currency Exchange Booths' } },
+          { icon: 'users', text: { th: 'จุดนัดพบทั่วไป (Meeting Point) บริเวณประตู 3 และประตู 4', en: 'General Meeting Points at Gate 3 & Gate 4' } }
+        ]
+      },
+      {
+        id: 'F1',
+        code: 'Floor 1',
+        badge: { th: 'ขนส่งสาธารณะ', en: 'Public Transport' },
+        title: { th: 'ชั้น 1 : ศูนย์ขนส่งสาธารณะและศูนย์อาหารพนักงาน', en: 'Floor 1 : Ground Transportation & Food Court' },
+        desc: { th: 'จุดขึ้นรถแท็กซี่มิเตอร์ รถตู้เข้าเมือง รถเวียนฟรีไปสนามบินดอนเมือง และศูนย์อาหาร Magic Food Point', en: 'Public metered taxis, vans, Airport LimoBus, free shuttle to Don Mueang Airport, and Magic Food Point.' },
+        highlights: [
+          { icon: 'car-taxi-front', text: { th: 'จุดกดบัตรคิวรถแท็กซี่สาธารณะ (ประตู 4 และ ประตู 7)', en: 'Public Metered Taxi Kiosks (Gate 4 & Gate 7)' } },
+          { icon: 'utensils-crossed', text: { th: 'Magic Food Point ศูนย์อาหารราคาประหยัด (ประตู 8)', en: 'Magic Food Point Budget Food Court (Near Gate 8)' } },
+          { icon: 'navigation', text: { th: 'รถโดยสารปรับอากาศเข้าเมือง (S1 ไปข้าวสาร / AOT Bus)', en: 'City Express Buses (S1 to Khao San / LimoBus)' } }
+        ]
+      },
+      {
+        id: 'FB',
+        code: 'Floor B',
+        badge: { th: 'รถไฟฟ้า ARL', en: 'Airport Rail Link' },
+        title: { th: 'ชั้น B : สถานีรถไฟฟ้าแอร์พอร์ต เรล ลิงก์ (Airport Rail Link)', en: 'Floor B : Airport Rail Link Station & Value Exchange' },
+        desc: { th: 'ชั้นใต้ดินเชื่อมต่อรถไฟฟ้าเข้าสู่ใจกลางกรุงเทพฯ และจุดแลกเปลี่ยนเงินตราเรทดี', en: 'Underground rail link station connecting to central Bangkok (Phaya Thai) and top-rate money changers.' },
+        highlights: [
+          { icon: 'train-front', text: { th: 'สถานีรถไฟฟ้า Airport Rail Link (เชื่อมต่อ BTS พญาไท / MRT เพชรบุรี)', en: 'Airport Rail Link Station (Connects to BTS Phaya Thai & MRT)' } },
+          { icon: 'coins', text: { th: 'โซนแลกเปลี่ยนเงินตราเรทพิเศษ (SuperRich, Value Plus)', en: 'Best-Rate Currency Exchange Zone (SuperRich, Value Plus)' } },
+          { icon: 'store', text: { th: 'ร้านค้าปลีก ร้านกาแฟ และจุดบริการชาร์จแบตเตอรี่', en: 'Retail Shops, Cafes & Mobile Charging Stations' } }
+        ]
+      }
+    ];
+
+    // 5. Contacts & Keyman Dataset
+    const contactData = [
+      {
+        name: { th: 'Pongwanich, Ratra (พงษ์วานิช, รฐา)', en: 'Pongwanich, Ratra (พงษ์วานิช, รฐา)' },
+        role: { th: 'ผู้ดูแล / Keyman', en: 'Supervisor / Keyman' },
+        phones: [{ label: 'Tel', number: '084-575-9404' }]
+      },
+      {
+        name: { th: 'วรายุทธ สุทธิวาศ', en: 'Warayut Sutthiwat (วรายุทธ สุทธิวาศ)' },
+        role: { th: 'ผู้ดูแล / ผู้ประสานงาน', en: 'Supervisor / Coordinator' },
+        phones: [{ label: 'Tel', number: '086-369-4306' }]
+      }
+    ];
+
+    // ==================== RENDER & UI LOGIC ====================
+
+    function updateLanguageButtons() {
+      const enBtn = document.getElementById('lang-en');
+      const thBtn = document.getElementById('lang-th');
+      const mobEn = document.getElementById('mob-lang-en');
+      const mobTh = document.getElementById('mob-lang-th');
+
+      const activeClasses = 'bg-brand-primary text-white border-brand-primary shadow-2xs';
+      const inactiveClasses = 'bg-white text-slate-600 border-amber-200 hover:bg-amber-50';
+
+      if (currentLang === 'en') {
+        enBtn.className = `py-2 px-3 rounded-xl text-xs font-bold border transition-all cursor-pointer ${activeClasses}`;
+        thBtn.className = `py-2 px-3 rounded-xl text-xs font-bold border transition-all cursor-pointer ${inactiveClasses}`;
+        mobEn.className = 'px-2.5 py-1 rounded-md text-xs font-bold bg-brand-primary text-white transition-all cursor-pointer';
+        mobTh.className = 'px-2.5 py-1 rounded-md text-xs font-bold text-slate-600 transition-all cursor-pointer';
+      } else {
+        thBtn.className = `py-2 px-3 rounded-xl text-xs font-bold border transition-all cursor-pointer ${activeClasses}`;
+        enBtn.className = `py-2 px-3 rounded-xl text-xs font-bold border transition-all cursor-pointer ${inactiveClasses}`;
+        mobTh.className = 'px-2.5 py-1 rounded-md text-xs font-bold bg-brand-primary text-white transition-all cursor-pointer';
+        mobEn.className = 'px-2.5 py-1 rounded-md text-xs font-bold text-slate-600 transition-all cursor-pointer';
+      }
+    }
+
+    function updateStaticTexts() {
+      const dict = i18n[currentLang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.getElementById('scheduleSearch').placeholder = dict.searchPlaceholder;
+      document.documentElement.lang = currentLang;
+      updateLanguageButtons();
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      updateStaticTexts();
+      renderSchedule();
+      renderFaq();
+      renderVenue();
+      renderContacts();
+    }
+
+    function switchSection(sectionId) {
+      currentSectionId = sectionId;
+
+      // Show only the selected section
+      document.querySelectorAll('.app-section').forEach(sec => {
+        if (sec.id === sectionId) {
+          sec.classList.remove('hidden');
+        } else {
+          sec.classList.add('hidden');
+        }
+      });
+
+      // Update Desktop Sidebar active styles
+      document.querySelectorAll('#sidebarNav .nav-item').forEach(btn => {
+        const isTarget = btn.getAttribute('data-section') === sectionId;
+        const dot = btn.querySelector('.nav-dot');
+        if (isTarget) {
+          btn.className = 'nav-item w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold transition-all bg-brand-light text-brand-dark cursor-pointer';
+          if (dot) dot.classList.remove('hidden');
+        } else {
+          btn.className = 'nav-item w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-medium text-slate-600 hover:bg-amber-50/70 hover:text-brand-text transition-all cursor-pointer';
+          if (dot) dot.classList.add('hidden');
+        }
+      });
+
+      // Update Mobile & Tablet Bottom Navigation active styles
+      document.querySelectorAll('.bottom-nav-item').forEach(btn => {
+        const isTarget = btn.getAttribute('data-section') === sectionId;
+        const pill = btn.querySelector('.nav-pill');
+        const label = btn.querySelector('span');
+        if (isTarget) {
+          btn.classList.add('text-brand-dark');
+          btn.classList.remove('text-slate-500');
+          if (pill) {
+            pill.classList.add('bg-brand-light');
+            pill.classList.remove('bg-transparent');
+          }
+          if (label) {
+            label.classList.add('font-bold');
+            label.classList.remove('font-medium');
+          }
+        } else {
+          btn.classList.remove('text-brand-dark');
+          btn.classList.add('text-slate-500');
+          if (pill) {
+            pill.classList.remove('bg-brand-light');
+            pill.classList.add('bg-transparent');
+          }
+          if (label) {
+            label.classList.remove('font-bold');
+            label.classList.add('font-medium');
+          }
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderSchedule() {
+      const query = document.getElementById('scheduleSearch').value.trim().toLowerCase();
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', query.length === 0);
+
+      const grid = document.getElementById('scheduleGrid');
+      const emptyState = document.getElementById('scheduleEmpty');
+      const initialState = document.getElementById('scheduleInitial');
+
+      // By default (empty query), hide schedule cards and show initial search prompt
+      if (query === '') {
+        grid.innerHTML = '';
+        grid.classList.add('hidden');
+        grid.classList.remove('grid');
+        emptyState.classList.add('hidden');
+        initialState.classList.remove('hidden');
+        lucide.createIcons();
+        return;
+      }
+
+      initialState.classList.add('hidden');
+
+      const filtered = dutyData.filter(item => {
+        return item.keymen.some(k => k.toLowerCase().includes(query)) ||
+               item.volunteers.some(v => v.toLowerCase().includes(query));
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        grid.classList.add('hidden');
+        grid.classList.remove('grid');
+        emptyState.classList.remove('hidden');
+        lucide.createIcons();
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.classList.remove('hidden');
+      grid.classList.add('grid');
+      const dict = i18n[currentLang];
+
+      grid.innerHTML = filtered.map(item => {
+        const isDepartures = item.type === 'departures';
+        const isDMK = item.airport.includes('DMK');
+        const totalCount = item.keymen.length + item.volunteers.length;
+
+        // Shift Role / Instruction Banner
+        const shiftNoteHtml = isDepartures
+          ? `
+            <div class="mb-3.5 pb-3 border-b border-amber-200/70">
+              <span class="inline-flex items-start gap-1.5 text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 leading-snug">
+                <i data-lucide="plane-takeoff" class="w-3.5 h-3.5 shrink-0 mt-0.5"></i>
+                <span>${dict.departuresNoteLabel}</span>
+              </span>
+            </div>
+          `
+          : `
+            <div class="mb-3.5 pb-3 border-b border-amber-200/70">
+              <span class="inline-flex items-start gap-1.5 text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-amber-100/70 text-amber-900 border border-amber-300/70 leading-snug">
+                <i data-lucide="plane-landing" class="w-3.5 h-3.5 shrink-0 mt-0.5"></i>
+                <span>${dict.arrivalsNoteLabel}</span>
+              </span>
+            </div>
+          `;
+
+        // Keymen Block (when assigned, e.g., Lewandowski, Kamila on Mon 14 Dec 08:00-10:00)
+        let keymenHtml = '';
+        if (item.keymen.length > 0) {
+          const kList = item.keymen.map(k => {
+            const isMatch = query !== '' && k.toLowerCase().includes(query);
+            return `
+              <div class="flex items-center justify-between py-1.5 px-2.5 rounded-lg text-xs ${isMatch ? 'bg-brand-accent text-brand-text font-bold shadow-2xs' : 'bg-amber-100/80 text-amber-950 border border-amber-300/70 font-semibold'}">
+                <span class="truncate">${k}</span>
+                <span class="text-[10px] px-1.5 py-0.5 rounded ml-1.5 shrink-0 ${isMatch ? 'bg-brand-text/15 text-brand-text' : 'bg-brand-accent/70 text-brand-text'}">Keyman</span>
+              </div>
+            `;
+          }).join('');
+          keymenHtml = `
+            <div class="mb-3">
+              <p class="text-[11px] font-semibold text-amber-900/60 mb-1.5">${dict.keymenLabel}</p>
+              <div class="space-y-1">${kList}</div>
+            </div>
+          `;
+        }
+
+        // Volunteers Block
+        let volHtml = '';
+        if (item.volunteers.length === 0) {
+          volHtml = `
+            <div class="py-3 px-3 rounded-xl bg-white/80 border border-dashed border-amber-200 text-center text-xs text-slate-500">
+              ${dict.noVolLabel}
+            </div>
+          `;
+        } else {
+          volHtml = item.volunteers.map(vol => {
+            const isMatch = query !== '' && vol.toLowerCase().includes(query);
+            return `
+              <div class="flex items-center justify-between py-2 px-3 rounded-xl text-xs ${isMatch ? 'bg-brand-primary text-white font-bold shadow-2xs' : 'bg-white text-slate-700 border border-amber-100'}">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="w-1.5 h-1.5 rounded-full shrink-0 ${isMatch ? 'bg-brand-accent' : 'bg-brand-primary'}"></span>
+                  <span class="truncate">${vol}</span>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+
+        return `
+          <div class="bg-brand-bg rounded-2xl border border-amber-200/80 p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-brand-light text-brand-dark border border-brand-primary/25">
+                  ${item.dateLabel} 2026
+                </span>
+                <span class="text-xs font-bold text-brand-text bg-white px-2.5 py-1 rounded-lg border border-amber-200/80 flex items-center gap-1">
+                  <i data-lucide="clock" class="w-3.5 h-3.5 text-brand-primary"></i>
+                  ${item.time}
+                </span>
+              </div>
+
+              <!-- Airport Badge -->
+              <div class="mb-3">
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-lg ${isDMK ? 'bg-sky-50 text-sky-800 border border-sky-200' : 'bg-white text-brand-text border border-amber-200/80'}">
+                  <i data-lucide="map-pin" class="w-3 h-3 ${isDMK ? 'text-sky-600' : 'text-brand-primary'}"></i>
+                  <span>${item.airport}</span>
+                </span>
+              </div>
+
+              ${shiftNoteHtml}
+              ${keymenHtml}
+
+              <div class="flex items-center justify-between mb-2">
+                <p class="text-[11px] font-semibold text-amber-900/70">${dict.coworkersLabel}</p>
+                <span class="text-[11px] font-bold text-amber-800/60">(${totalCount})</span>
+              </div>
+              <div class="space-y-1.5">
+                ${volHtml}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function clearScheduleSearch() {
+      document.getElementById('scheduleSearch').value = '';
+      renderSchedule();
+    }
+
+    function renderFaq() {
+      const container = document.getElementById('faqContainer');
+      const dict = i18n[currentLang];
+
+      const faqGroupsHtml = faqData.map((group, groupIdx) => `
+        <div class="${groupIdx > 0 ? 'pt-6' : ''}">
+          <div class="flex items-center gap-2.5 mb-3 px-1">
+            <div class="w-8 h-8 rounded-xl bg-brand-light text-brand-dark flex items-center justify-center shrink-0">
+              <i data-lucide="${group.icon}" class="w-4 h-4"></i>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-brand-text">${group.category[currentLang]}</h3>
+          </div>
+          <div class="space-y-2.5">
+            ${group.items.map((item, itemIdx) => `
+              <div class="accordion-item bg-brand-bg rounded-2xl border border-amber-200/70 overflow-hidden ${groupIdx === 0 && itemIdx === 0 ? 'active' : ''}">
+                <button onclick="this.parentElement.classList.toggle('active')" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-amber-100/40 transition-colors cursor-pointer">
+                  <span class="font-bold text-sm text-brand-text">${item.q[currentLang]}</span>
+                  <i data-lucide="chevron-down" class="accordion-icon w-4 h-4 text-brand-primary shrink-0 transition-transform duration-200"></i>
+                </button>
+                <div class="accordion-content px-5">
+                  <div class="pb-4 pt-2 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-amber-200/60">
+                    ${item.a[currentLang]}
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      const hotelsSectionHtml = `
+        <div class="pt-6">
+          <div class="flex items-center gap-2.5 mb-1.5 px-1">
+            <div class="w-8 h-8 rounded-xl bg-brand-light text-brand-dark flex items-center justify-center shrink-0">
+              <i data-lucide="hotel" class="w-4 h-4"></i>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-brand-text">${dict.faqHotelsTitle}</h3>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 mb-4 px-1">${dict.faqHotelsDesc}</p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            ${hotelData.map(hotel => `
+              <div class="bg-brand-bg rounded-2xl p-4 sm:p-5 border border-amber-200/70 flex flex-col justify-between gap-4 hover:border-brand-primary/50 transition-colors">
+                <div>
+                  <div class="flex items-start gap-3">
+                    <span class="w-7 h-7 rounded-lg bg-brand-light text-brand-dark font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                      ${hotel.id}
+                    </span>
+                    <div>
+                      <h4 class="font-bold text-sm text-brand-text leading-snug">${hotel.name}</h4>
+                      <p class="text-xs text-slate-500 mt-1 flex items-center gap-1.5">
+                        <i data-lucide="map-pin" class="w-3.5 h-3.5 text-brand-primary shrink-0"></i>
+                        <span>${hotel.area[currentLang]}</span>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pt-1">
+                  <a 
+                    href="${hotel.mapUrl}" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-brand-primary text-brand-dark hover:text-white border border-brand-primary/35 hover:border-brand-primary font-bold text-xs transition-all shadow-2xs"
+                  >
+                    <i data-lucide="map" class="w-3.5 h-3.5"></i>
+                    <span>${dict.openMapBtn}</span>
+                    <i data-lucide="external-link" class="w-3 h-3 opacity-80"></i>
+                  </a>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      container.innerHTML = faqGroupsHtml + hotelsSectionHtml;
+      lucide.createIcons();
+    }
+
+    function renderVenue() {
+      const tabsContainer = document.getElementById('floorTabs');
+      tabsContainer.innerHTML = venueData.map(floor => {
+        const isActive = floor.id === currentFloorId;
+        return `
+          <button 
+            onclick="currentFloorId='${floor.id}'; renderVenue();" 
+            class="px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap transition-all border cursor-pointer ${
+              isActive 
+                ? 'bg-brand-primary text-white border-brand-primary shadow-2xs' 
+                : 'bg-brand-bg text-slate-600 border-amber-200/80 hover:bg-brand-light hover:text-brand-dark'
+            }"
+          >
+            ${floor.code}
+          </button>
+        `;
+      }).join('');
+
+      const activeFloor = venueData.find(f => f.id === currentFloorId);
+      const detailCard = document.getElementById('floorDetailCard');
+
+      detailCard.innerHTML = `
+        <div class="pb-5 border-b border-amber-200/80">
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-brand-light text-brand-dark text-xs font-bold mb-2">
+            <span>${activeFloor.code}</span>
+            <span>•</span>
+            <span>${activeFloor.badge[currentLang]}</span>
+          </div>
+          <h3 class="text-lg sm:text-xl font-bold text-brand-text">${activeFloor.title[currentLang]}</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">${activeFloor.desc[currentLang]}</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-5">
+          ${activeFloor.highlights.map(h => `
+            <div class="flex items-start gap-3 p-3.5 bg-white rounded-xl border border-amber-200/70">
+              <div class="w-9 h-9 rounded-lg bg-brand-light text-brand-dark flex items-center justify-center shrink-0">
+                <i data-lucide="${h.icon}" class="w-4 h-4"></i>
+              </div>
+              <p class="text-xs sm:text-sm font-medium text-slate-700 leading-snug pt-0.5">${h.text[currentLang]}</p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    function renderContacts() {
+      const grid = document.getElementById('contactGrid');
+      const dict = i18n[currentLang];
+
+      grid.innerHTML = contactData.map(person => {
+        const phonesHtml = person.phones.map(p => {
+          const cleanTel = p.number.replace(/[^+\d]/g, '');
+          return `
+            <div class="flex items-center justify-between gap-2 bg-white px-3 py-2 rounded-xl border border-amber-200/70">
+              <div class="min-w-0">
+                <span class="block text-[10px] font-bold uppercase tracking-wider text-amber-800/60">${p.label}</span>
+                <span class="font-mono text-xs sm:text-sm font-bold text-brand-text break-all">${p.number}</span>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button 
+                  onclick="copyPhone('${p.number}')" 
+                  class="p-2 rounded-lg bg-amber-50/70 hover:bg-amber-100 text-amber-900 border border-amber-200 transition-colors cursor-pointer" 
+                  title="${dict.copyBtn}"
+                >
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                </button>
+                <a 
+                  href="tel:${cleanTel}" 
+                  class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-brand-primary hover:bg-brand-dark text-white font-bold text-xs transition-colors"
+                >
+                  <i data-lucide="phone" class="w-3 h-3"></i>
+                  <span>${dict.callBtn}</span>
+                </a>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="rounded-2xl p-5 border bg-brand-bg border-amber-200/80 transition-all flex flex-col justify-between">
+            <div class="mb-4">
+              <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-white text-brand-dark border border-amber-200/80 mb-2">
+                ${person.role[currentLang]}
+              </span>
+              <h3 class="text-base font-bold text-brand-text leading-snug">${person.name[currentLang]}</h3>
+            </div>
+
+            <div class="space-y-2">
+              ${phonesHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    // Copy Phone Helper (with fallback for sandboxed iframes)
+    function copyPhone(phone) {
+      const showToast = () => {
+        const toast = document.getElementById('toast');
+        document.getElementById('toastMsg').textContent = `${i18n[currentLang].copiedToast} (${phone})`;
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+        setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('flex');
+        }, 2500);
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(phone).then(showToast).catch(() => fallbackCopy(phone, showToast));
+      } else {
+        fallbackCopy(phone, showToast);
+      }
+    }
+
+    function fallbackCopy(text, callback) {
+      const textArea = document.createElement('textarea');
+      textArea.value = text;
+      textArea.style.position = 'fixed';
+      textArea.style.left = '-9999px';
+      document.body.appendChild(textArea);
+      textArea.select();
+      try {
+        document.execCommand('copy');
+        callback();
+      } catch (err) {}
+      document.body.removeChild(textArea);
+    }
+
+    // Initialize App
+    document.addEventListener('DOMContentLoaded', () => {
+      updateStaticTexts();
+      renderSchedule();
+      renderFaq();
+      renderVenue();
+      renderContacts();
+      switchSection('home');
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
