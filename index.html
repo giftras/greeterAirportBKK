@@ -308,9 +308,9 @@
       <!-- ==================== 2. GREETER SCHEDULE SECTION ==================== -->
       <section id="schedule" class="app-section hidden bg-white rounded-3xl p-6 sm:p-8 lg:p-10 border border-amber-200/70 shadow-2xs">
         <div class="mb-6">
-          <span class="text-xs font-bold tracking-wider text-brand-primary uppercase" data-i18n="secScheduleTag">GREETER ROSTER</span>
-          <h2 class="text-2xl font-bold text-brand-text mt-1" data-i18n="secScheduleTitle">Greeter Duty Schedule</h2>
-          <p class="text-sm text-slate-600 mt-1" data-i18n="secScheduleDesc">Search your name to view your assigned shift, greeting zone, and fellow Greeter teammates.</p>
+          <span class="text-xs font-bold tracking-wider text-brand-primary uppercase" data-i18n="secScheduleTag">GREETER ROSTER • 2–9 DEC 2026</span>
+          <h2 class="text-2xl font-bold text-brand-text mt-1" data-i18n="secScheduleTitle">Greeter Duty Schedule (44 Shifts)</h2>
+          <p class="text-sm text-slate-600 mt-1" data-i18n="secScheduleDesc">Search your name or Keyman name to view your assigned date, airport (BKK), shift time, and fellow Greeter teammates.</p>
         </div>
 
         <!-- Search Bar -->
@@ -321,7 +321,7 @@
               type="text" 
               id="scheduleSearch" 
               oninput="renderSchedule()"
-              placeholder="Search Greeter or Keyman name e.g. Ando, Pongwanich, Vidal..." 
+              placeholder="Search Greeter or Keyman name e.g. YUMI CHOI, Nuttakunz, Taylon Kellogg, Jesus Guerra..." 
               class="w-full pl-10 pr-9 py-3 bg-white border border-amber-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-primary focus:border-transparent"
             />
             <button id="clearSearchBtn" onclick="clearScheduleSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer">
@@ -335,8 +335,8 @@
           <div class="w-12 h-12 rounded-2xl bg-brand-light text-brand-dark flex items-center justify-center mx-auto mb-3">
             <i data-lucide="search" class="w-6 h-6"></i>
           </div>
-          <p class="font-bold text-base text-brand-text" data-i18n="initialSearchTitle">ค้นหารายชื่ออาสาสมัคร Greeter</p>
-          <p class="text-xs sm:text-sm text-slate-500 mt-1" data-i18n="initialSearchSub">พิมพ์ชื่อหรือนามสกุลในช่องค้นหาด้านบนเพื่อดูวัน เวลาเข้างาน และเพื่อนร่วมทีม</p>
+          <p class="font-bold text-base text-brand-text" data-i18n="initialSearchTitle">Search Greeter or Keyman Name</p>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1" data-i18n="initialSearchSub">Type a Greeter or Keyman name above to view assigned dates, shift times, and teammates.</p>
         </div>
 
         <!-- Schedule Cards Grid -->
@@ -473,12 +473,12 @@
         qa3Desc: 'Terminal floors (B to 4), arrival gates & facilities.',
         qa4Title: 'Contact',
         qa4Desc: 'Supervisors & Greeter Keyman phone numbers.',
-        secScheduleTag: 'GREETER ROSTER • 1–17 DEC 2026',
-        secScheduleTitle: 'Greeter Duty Schedule (45 Shifts)',
-        secScheduleDesc: 'Search your name to view your assigned date, airport (BKK / DMK), shift time, and fellow Greeter teammates.',
-        searchPlaceholder: 'Search Greeter name e.g. Kellogg, Shtoiko, Cardillo, Maneesaeng...',
-        initialSearchTitle: 'Search Greeter Name',
-        initialSearchSub: 'Type a Greeter name above to view assigned dates, airports, shift times, and teammates.',
+        secScheduleTag: 'GREETER ROSTER • 2–9 DEC 2026',
+        secScheduleTitle: 'Greeter Duty Schedule (44 Shifts)',
+        secScheduleDesc: 'Search your name or Keyman name to view your assigned date, airport (BKK), shift time, and fellow Greeter teammates.',
+        searchPlaceholder: 'Search Greeter or Keyman name e.g. YUMI CHOI, Nuttakunz, Taylon Kellogg, Jesus Guerra...',
+        initialSearchTitle: 'Search Greeter or Keyman Name',
+        initialSearchSub: 'Type a Greeter or Keyman name above to view assigned dates, shift times, and teammates.',
         noResultTitle: 'No matching Greeter found',
         noResultSub: 'Please check the spelling or try searching with another name.',
         keymenLabel: 'Keyman on duty:',
@@ -531,12 +531,12 @@
         qa3Desc: 'ข้อมูลจุดนัดพบ ประตูทางออก และสิ่งอำนวยความสะดวก 5 ชั้น',
         qa4Title: 'Contact',
         qa4Desc: 'รายชื่อและเบอร์โทรติดต่อผู้ดูแลและ Keyman',
-        secScheduleTag: 'ตารางเวรปฏิบัติงาน GREETER • 1–17 ธ.ค. 2026',
-        secScheduleTitle: 'Greeter Duty Schedule (ตารางการทำงาน 45 กะ)',
-        secScheduleDesc: 'พิมพ์ชื่อเพื่อค้นหาวัน สนามบิน (BKK / DMK) เวลาเข้างาน และทีมอาสาสมัคร Greeter ที่ปฏิบัติงานร่วมกัน',
-        searchPlaceholder: 'ค้นหารายชื่อ Greeter เช่น Kellogg, Shtoiko, มณีแสง, ดวงมาลา...',
-        initialSearchTitle: 'ค้นหารายชื่ออาสาสมัคร Greeter',
-        initialSearchSub: 'พิมพ์ชื่อหรือนามสกุลในช่องค้นหาด้านบนเพื่อดูวัน สนามบิน เวลาเข้างาน และเพื่อนร่วมทีม',
+        secScheduleTag: 'ตารางเวรปฏิบัติงาน GREETER • 2–9 ธ.ค. 2026',
+        secScheduleTitle: 'Greeter Duty Schedule (ตารางการทำงาน 44 กะ)',
+        secScheduleDesc: 'พิมพ์ชื่อ Greeter หรือ Keyman เพื่อค้นหาวัน สนามบิน (BKK) เวลาเข้างาน และทีมอาสาสมัครที่ปฏิบัติงานร่วมกัน',
+        searchPlaceholder: 'ค้นหารายชื่อ Greeter หรือ Keyman เช่น YUMI CHOI, Nuttakunz, Taylon Kellogg, Jesus Guerra...',
+        initialSearchTitle: 'ค้นหารายชื่ออาสาสมัคร Greeter หรือ Keyman',
+        initialSearchSub: 'พิมพ์ชื่อหรือนามสกุลในช่องค้นหาด้านบนเพื่อดูวัน เวลาเข้างาน และเพื่อนร่วมทีม',
         noResultTitle: 'ไม่พบรายชื่ออาสาสมัครที่ค้นหา',
         noResultSub: 'กรุณาตรวจสอบตัวสะกด หรือลองค้นหาด้วยชื่ออื่น',
         keymenLabel: 'Keyman ประจำกะ:',
@@ -565,68 +565,67 @@
       }
     };
 
-    // 2. Duty Schedule Dataset (45 Shifts from Greeter.pdf - BKK & DMK)
+    // 2. Duty Schedule Dataset (44 Shifts from Greeters BKK_2.xlsx - BKK, Greeters Helper = Keyman)
     const dutyData = [
-      // Tue 1 Dec 2026
-      { dateCode: '1 Dec', dateLabel: 'Tue 1 Dec', airport: 'Suvarnabhumi (BKK)', time: '23:55-01:55 (next day)', type: 'arrivals', keymen: [], volunteers: ['Greene, Kezia', 'Maneesaeng, Anchalee (มณีแสง, อัญชลี)', 'Thongsukh, Oon (ทองสุข, อ่อน)'] },
-
       // Wed 2 Dec 2026
+      { dateCode: '2 Dec', dateLabel: 'Wed 2 Dec', airport: 'Suvarnabhumi (BKK)', time: '00:00-02:00', type: 'arrivals', keymen: ['YUMI CHOI'], volunteers: ['Greene, Kezia', 'Maneesaeng, Anchalee (มณีแสง, อัญชลี)', 'Thongsukh, Oon (ทองสุข, อ่อน)'] },
       { dateCode: '2 Dec', dateLabel: 'Wed 2 Dec', airport: 'Suvarnabhumi (BKK)', time: '05:45-09:55', type: 'arrivals', keymen: [], volunteers: ['Allen, Michaela', 'Share, Alexander', 'Shtoiko, Veronika'] },
-      { dateCode: '2 Dec', dateLabel: 'Wed 2 Dec', airport: 'Suvarnabhumi (BKK)', time: '10:05-13:50', type: 'arrivals', keymen: [], volunteers: ['Hu, Jenny', 'Kellogg, Taylon', 'Liddell, Lisa', 'Pfrengle, Ruthann', 'Yarbenet, Elizabeth'] },
+      { dateCode: '2 Dec', dateLabel: 'Wed 2 Dec', airport: 'Suvarnabhumi (BKK)', time: '10:05-13:50', type: 'arrivals', keymen: ['Nuttakunz'], volunteers: ['Hu, Jenny', 'Kellogg, Taylon', 'Liddell, Lisa', 'Pfrengle, Ruthann', 'Yarbenet, Elizabeth'] },
       { dateCode: '2 Dec', dateLabel: 'Wed 2 Dec', airport: 'Suvarnabhumi (BKK)', time: '14:30-17:55', type: 'arrivals', keymen: [], volunteers: ['Cardillo, Lidia', 'Fukui, Midori', 'Gaze, DonRay', 'Kellogg, Taylon', 'Pfrengle, Ruthann'] },
-      { dateCode: '2 Dec', dateLabel: 'Wed 2 Dec', airport: 'Suvarnabhumi (BKK)', time: '18:15-20:15', type: 'arrivals', keymen: [], volunteers: ['Cardillo, Lidia', 'Greene, Kezia', 'Sanguanmoo, Kanyawee (สงวนหมู่, กัญญาวีร์)'] },
-      { dateCode: '2 Dec', dateLabel: 'Wed 2 Dec', airport: 'Suvarnabhumi (BKK)', time: '22:20-00:20 (next day)', type: 'arrivals', keymen: [], volunteers: ['Allen, Michaela', 'Maneesaeng, Anchalee (มณีแสง, อัญชลี)', 'Share, Alexander'] },
+      { dateCode: '2 Dec', dateLabel: 'Wed 2 Dec', airport: 'Suvarnabhumi (BKK)', time: '18:15-20:15', type: 'arrivals', keymen: ['Taylon Kellogg'], volunteers: ['Cardillo, Lidia', 'Greene, Kezia', 'Sanguanmoo, Kanyawee'] },
+      { dateCode: '2 Dec', dateLabel: 'Wed 2 Dec', airport: 'Suvarnabhumi (BKK)', time: '22:20-00:20', type: 'arrivals', keymen: [], volunteers: ['Allen, Michaela', 'Maneesaeng, Anchalee', 'Share, Alexander'] },
 
       // Thu 3 Dec 2026
-      { dateCode: '3 Dec', dateLabel: 'Thu 3 Dec', airport: 'Suvarnabhumi (BKK)', time: '05:45-07:45', type: 'arrivals', keymen: [], volunteers: ['Endo, Asako', 'Endo, Yosuke', 'Ohashi, Masumi', 'Peregrina Perez, Dafne Lucia', 'Supamongkol, Thanyaluck (ศุภมงคล, ธัญลักษณ์)'] },
-      { dateCode: '3 Dec', dateLabel: 'Thu 3 Dec', airport: 'Suvarnabhumi (BKK)', time: '10:15-12:15', type: 'arrivals', keymen: [], volunteers: ['Fukui, Midori', 'Ohashi, Masumi', 'Plastinina, Iulia (პლასტინინა, იულია)', 'Shtoiko, Veronika', 'Yarbenet, Elizabeth'] },
-      { dateCode: '3 Dec', dateLabel: 'Thu 3 Dec', airport: 'Suvarnabhumi (BKK)', time: '12:55-14:55', type: 'arrivals', keymen: [], volunteers: ['Chang, YiShu (張, 怡淑)', 'Sanguanmoo, Kanyawee (สงวนหมู่, กัญญาวีร์)', 'Thongsukh, Oon (ทองสุข, อ่อน)'] },
-      { dateCode: '3 Dec', dateLabel: 'Thu 3 Dec', airport: 'Suvarnabhumi (BKK)', time: '17:55-22:30', type: 'arrivals', keymen: [], volunteers: ['Bondar, Carmen', 'Bondar, Marie', 'Cardillo, Lidia', 'Gaze, DonRay', 'Maneesaeng, Anchalee (มณีแสง, อัญชลี)'] },
+      { dateCode: '3 Dec', dateLabel: 'Thu 3 Dec', airport: 'Suvarnabhumi (BKK)', time: '05:45-07:45', type: 'arrivals', keymen: ['YUMI CHOI'], volunteers: ['Endo, Asako', 'Endo, Yosuke', 'Ohashi, Masumi', 'Peregrina Perez, Dafne Lucia', 'Supamongkol, Thanyaluck'] },
+      { dateCode: '3 Dec', dateLabel: 'Thu 3 Dec', airport: 'Suvarnabhumi (BKK)', time: '10:15-12:15', type: 'arrivals', keymen: [], volunteers: ['Fukui, Midori', 'Ohashi, Masumi', 'Plastinina, Iulia', 'Shtoiko, Veronika', 'Yarbenet, Elizabeth'] },
+      { dateCode: '3 Dec', dateLabel: 'Thu 3 Dec', airport: 'Suvarnabhumi (BKK)', time: '12:55-14:55', type: 'arrivals', keymen: [], volunteers: ['Chang, YiShu', 'Sanguanmoo, Kanyawee', 'Thongsukh, Oon'] },
+      { dateCode: '3 Dec', dateLabel: 'Thu 3 Dec', airport: 'Suvarnabhumi (BKK)', time: '17:55-22:30', type: 'arrivals', keymen: [], volunteers: ['Bondar, Carmen', 'Bondar, Marie', 'Cardillo, Lidia', 'Gaze, DonRay', 'Maneesaeng, Anchalee'] },
 
       // Fri 4 Dec 2026
-      { dateCode: '4 Dec', dateLabel: 'Fri 4 Dec', airport: 'Suvarnabhumi (BKK)', time: '05:45-09:55', type: 'arrivals', keymen: [], volunteers: ['De La Vega, Maricar', 'Endo, Asako', 'Endo, Yosuke', 'Keskinen, Pinja', 'Williams, Camille'] },
-      { dateCode: '4 Dec', dateLabel: 'Fri 4 Dec', airport: 'Suvarnabhumi (BKK)', time: '10:55-13:00', type: 'arrivals', keymen: [], volunteers: ['Chang, YiShu (張, 怡淑)', 'Fukui, Midori', 'Kellogg, Taylon', 'Peregrina Perez, Dafne Lucia', 'Thongsukh, Oon (ทองสุข, อ่อน)'] },
-      { dateCode: '4 Dec', dateLabel: 'Fri 4 Dec', airport: 'Suvarnabhumi (BKK)', time: '14:20-17:50', type: 'arrivals', keymen: [], volunteers: ['Chang, YiShu (張, 怡淑)', 'Junsiriserm, Dusadee (จุลศิริเสริม, ดุษฎี)', 'Kellogg, Taylon', 'Ohashi, Masumi', 'Plastinina, Iulia (პლასტინინა, იულია)'] },
-      { dateCode: '4 Dec', dateLabel: 'Fri 4 Dec', airport: 'Don Mueang (DMK)', time: '17:00-20:35', type: 'arrivals', keymen: [], volunteers: ['Hu, Jenny', 'Krampulz, Sangduan (ครัมพลูซ์, แสงเดือน)', 'Krampulz, Wilfried (ครัมพลูซ์, วิลฟรีด)'] },
-      { dateCode: '4 Dec', dateLabel: 'Fri 4 Dec', airport: 'Suvarnabhumi (BKK)', time: '17:50-21:00', type: 'arrivals', keymen: [], volunteers: ['Allen, Michaela', 'Junsiriserm, Dusadee (จุลศิริเสริม, ดุษฎี)', 'Maneesaeng, Anchalee (มณีแสง, อัญชลี)', 'Plastinina, Iulia (პლასტინინა, იულია)', 'Supamongkol, Thanyaluck (ศุภมงคล, ธัญลักษณ์)'] },
-      { dateCode: '4 Dec', dateLabel: 'Fri 4 Dec', airport: 'Don Mueang (DMK)', time: '20:35-22:35', type: 'arrivals', keymen: [], volunteers: ['Krampulz, Sangduan (ครัมพลูซ์, แสงเดือน)', 'Krampulz, Wilfried (ครัมพลูซ์, วิลฟรีด)', 'Thongsukh, Oon (ทองสุข, อ่อน)', 'Yarbenet, Elizabeth'] },
-      { dateCode: '4 Dec', dateLabel: 'Fri 4 Dec', airport: 'Suvarnabhumi (BKK)', time: '21:00-01:50 (next day)', type: 'arrivals', keymen: [], volunteers: ['Fujishima, Chawalee', 'Fujishima, Krit', 'Hill, Angie', 'Maneesaeng, Anchalee (มณีแสง, อัญชลี)', 'Nakada, Mayumi', 'Shtoiko, Veronika'] },
+      { dateCode: '4 Dec', dateLabel: 'Fri 4 Dec', airport: 'Suvarnabhumi (BKK)', time: '05:45-09:55', type: 'arrivals', keymen: [], volunteers: ['Endo, Asako', 'Endo, Yosuke', 'Keskinen, Pinja', 'Phillips, Sirikhwan', 'Williams, Camille'] },
+      { dateCode: '4 Dec', dateLabel: 'Fri 4 Dec', airport: 'Suvarnabhumi (BKK)', time: '10:55-13:00', type: 'arrivals', keymen: ['YUMI CHOI'], volunteers: ['Chang, YiShu', 'Fukui, Midori', 'Kellogg, Taylon', 'Peregrina Perez, Dafne Lucia', 'Thongsukh, Oon'] },
+      { dateCode: '4 Dec', dateLabel: 'Fri 4 Dec', airport: 'Suvarnabhumi (BKK)', time: '14:20-17:50', type: 'arrivals', keymen: [], volunteers: ['Chang, YiShu', 'Junsiriserm, Dusadee', 'Kellogg, Taylon', 'Ohashi, Masumi', 'Plastinina, Iulia'] },
+      { dateCode: '4 Dec', dateLabel: 'Fri 4 Dec', airport: 'Suvarnabhumi (BKK)', time: '17:50-21:00', type: 'arrivals', keymen: [], volunteers: ['Allen, Michaela', 'Junsiriserm, Dusadee', 'Maneesaeng, Anchalee', 'Plastinina, Iulia', 'Supamongkol, Thanyaluck'] },
 
-      // Mon 14 Dec 2026 (Departures)
-      { dateCode: '14 Dec', dateLabel: 'Mon 14 Dec', airport: 'Suvarnabhumi (BKK)', time: '08:00-10:00', type: 'departures', keymen: ['Lewandowski, Kamila'], volunteers: ['Briggs, Hazel', 'Broadfoot, Julie', 'Jefferson, Jessalyn'] },
-      { dateCode: '14 Dec', dateLabel: 'Mon 14 Dec', airport: 'Suvarnabhumi (BKK)', time: '10:00-12:00', type: 'departures', keymen: [], volunteers: ['Kitada, Reimi', 'Lopez, Rubi', 'Opitz, Doreen', 'Yu, Shida'] },
-      { dateCode: '14 Dec', dateLabel: 'Mon 14 Dec', airport: 'Suvarnabhumi (BKK)', time: '12:00-14:00', type: 'departures', keymen: [], volunteers: ['Adjei-Okyere, Cecilia', 'Adjei-Okyere, Samuel', 'Kellogg, Taylon', 'Lopez, Rubi'] },
-      { dateCode: '14 Dec', dateLabel: 'Mon 14 Dec', airport: 'Suvarnabhumi (BKK)', time: '14:00-16:00', type: 'departures', keymen: [], volunteers: ['De La Vega, Maricar', 'Guerra, Jesus', 'Kellogg, Taylon', 'Schweller, Steven Alan'] },
-      { dateCode: '14 Dec', dateLabel: 'Mon 14 Dec', airport: 'Suvarnabhumi (BKK)', time: '16:00-18:00', type: 'departures', keymen: [], volunteers: ['Cardillo, Lidia', 'De La Vega, Maricar', 'Masuda, Daisuke', 'Masuda, Kazue'] },
-      { dateCode: '14 Dec', dateLabel: 'Mon 14 Dec', airport: 'Suvarnabhumi (BKK)', time: '18:00-20:00', type: 'departures', keymen: [], volunteers: ['Cardillo, Lidia', 'Nagai, Yuna (永井, 佑奈)', 'Shtoiko, Veronika'] },
-      { dateCode: '14 Dec', dateLabel: 'Mon 14 Dec', airport: 'Suvarnabhumi (BKK)', time: '20:00-22:00', type: 'departures', keymen: [], volunteers: ['Lebedová, Sára (และแบะโดวา, ซาร่า)', 'Matsumoto, Mai', 'Shtoiko, Veronika'] },
+      // Sat 5 Dec 2026
+      { dateCode: '5 Dec', dateLabel: 'Sat 5 Dec', airport: 'Suvarnabhumi (BKK)', time: '00:00-04:00', type: 'arrivals', keymen: ['YUMI CHOI'], volunteers: ['Norton, Joshua', 'Norton, Karli', 'Cox, Faidra', 'Cox, Lacey', 'Shu, Ian', 'ฟูยีซีม่า, กลศ', 'ฟูยีซีม่า, โดระกา', 'บุญคำ้, อ้อยใจ', 'บุญค้ำ, ชัยชาญ'] },
+      { dateCode: '5 Dec', dateLabel: 'Sat 5 Dec', airport: 'Suvarnabhumi (BKK)', time: '04:00-08:00', type: 'arrivals', keymen: [], volunteers: ['Milne, Dannine', 'Milne, Gregory', 'Motykhlyayeva, Natalya', 'ทิมา, สุรีย์', 'Lee, Jeong-eun', '노, 민찬', 'จุลศิริเสริม, ดุษฎี', 'นิ่มเต็ม, เบญจา', 'Inatomi, Kikuko', 'Inatomi, Satohiro'] },
+      { dateCode: '5 Dec', dateLabel: 'Sat 5 Dec', airport: 'Suvarnabhumi (BKK)', time: '08:00-12:00', type: 'arrivals', keymen: ['Nuttakunz'], volunteers: ['Duncan, Kimball', 'Minter, Ronnie', 'Williams, Jermaine', 'บุญมีพิพิธ, ธีรนุช', 'วาวิไล, เฉลา', 'ดวงมาลา, ณัตธิดา', 'บุญช่วย, สนั่น', 'สุภาวกุล, พรทิพย์', 'เจริญผล, บุษราคัม', 'เลี่ยวเจริญรัตน์, อนันต์', 'Sophaphan Eberhart', 'Monprasit Phaiwan'] },
+      { dateCode: '5 Dec', dateLabel: 'Sat 5 Dec', airport: 'Suvarnabhumi (BKK)', time: '12:00-17:00', type: 'arrivals', keymen: [], volunteers: ['松岡, 千枝', '松岡, 輝充', 'sarcilla, Rose Marie', 'จันทรา, ศรัญญา', 'วิบูลย์สวัสดิ์, ดารณี', 'วันทนา', 'Nunta, Piyanut', 'พลศิริ, สิริกร', 'ผ่องพูน, อำพร', 'Romcion Pagaduan', 'วันดี, กนกวรรณ', 'พิมพ์วิไล', 'ลำไย'] },
+      { dateCode: '5 Dec', dateLabel: 'Sat 5 Dec', airport: 'Suvarnabhumi (BKK)', time: '17:00-20:00', type: 'arrivals', keymen: [], volunteers: ['Tukata', 'ปฐมรัตน์ สุวพิศ', 'Reece Herbert', 'Dee Herbert'] },
+      { dateCode: '5 Dec', dateLabel: 'Sat 5 Dec', airport: 'Suvarnabhumi (BKK)', time: '20:00-24:00', type: 'arrivals', keymen: [], volunteers: ['Guerra, Jesus', 'Schweller, Steven Alan', 'Maeteletja, Kemiso', 'Nielsen, Bo', 'Berseneva, Daria', 'Idrovo, Jonathan', 'Ha, Yeongmyeong', 'Im, Hyuk', 'ข้ามประเทศ, จาริน', 'สมปอง เจาะจิตชื่น', 'อรมรา งามสง่า'] },
 
-      // Tue 15 Dec 2026 (Departures)
-      { dateCode: '15 Dec', dateLabel: 'Tue 15 Dec', airport: 'Suvarnabhumi (BKK)', time: '08:00-10:00', type: 'departures', keymen: [], volunteers: ['Boonman, Thitiparn', 'Kellogg, Taylon', 'Roper, Lynda', 'Shtoiko, Veronika'] },
-      { dateCode: '15 Dec', dateLabel: 'Tue 15 Dec', airport: 'Suvarnabhumi (BKK)', time: '10:00-12:00', type: 'departures', keymen: [], volunteers: ['Broadfoot, Julie', 'Green, Akiko', 'Kellogg, Taylon', 'Shtoiko, Veronika'] },
-      { dateCode: '15 Dec', dateLabel: 'Tue 15 Dec', airport: 'Suvarnabhumi (BKK)', time: '12:00-14:00', type: 'departures', keymen: [], volunteers: ['Kellogg, Taylon', 'Shtoiko, Veronika', 'ดวงมาลา, ณัตธิดา', 'เลี่ยวเจริญรัตน์, อนันต์'] },
-      { dateCode: '15 Dec', dateLabel: 'Tue 15 Dec', airport: 'Suvarnabhumi (BKK)', time: '14:00-16:00', type: 'departures', keymen: [], volunteers: ['Born, Andreas', 'Born, Helen', 'Lopez, Rubi', 'Shtoiko, Veronika'] },
-      { dateCode: '15 Dec', dateLabel: 'Tue 15 Dec', airport: 'Suvarnabhumi (BKK)', time: '16:00-18:00', type: 'departures', keymen: [], volunteers: ['Kellogg, Taylon', 'Keskinen, Pinja', 'Shtoiko, Veronika', 'Williams, Camille'] },
-      { dateCode: '15 Dec', dateLabel: 'Tue 15 Dec', airport: 'Suvarnabhumi (BKK)', time: '18:00-20:00', type: 'departures', keymen: [], volunteers: ['Kyaw Gay, Quet Paw', 'Shtoiko, Veronika', 'Wajanaphisut, Saya (วจนะพิสุทธิ์, ศยา)'] },
-      { dateCode: '15 Dec', dateLabel: 'Tue 15 Dec', airport: 'Suvarnabhumi (BKK)', time: '20:00-22:00', type: 'departures', keymen: [], volunteers: ['Greene, Kezia', 'Matsumoto, Mai', 'Sagun, Marjorie Mirasol', 'Shtoiko, Veronika'] },
+      // Sun 6 Dec 2026
+      { dateCode: '6 Dec', dateLabel: 'Sun 6 Dec', airport: 'Suvarnabhumi (BKK)', time: '00:00-04:00', type: 'arrivals', keymen: [], volunteers: ['Cox, Faidra', 'Cox, Lacey', 'Green, Akiko', 'Lee, Jeong-eun', '노, 민찬', 'ห้วยใหญ่, สุธิดา', 'ห้วยใหญ่, ไพศาล', 'ดวงมาลา, ณัตธิดา', 'เลี่ยวเจริญรัตน์, อนันต์'] },
+      { dateCode: '6 Dec', dateLabel: 'Sun 6 Dec', airport: 'Suvarnabhumi (BKK)', time: '04:00-08:00', type: 'arrivals', keymen: ['YUMI CHOI'], volunteers: ['Norton, Joshua', 'Norton, Karli', 'Milne, Dannine', 'Milne, Gregory', 'ฟูยีซีม่า, กลศ', 'ฟูยีซีม่า, โดระกา', 'จุลศิริเสริม, ดุษฎี', 'นิ่มเต็ม, เบญจา', 'กองแก้ว, จริยา', 'นาคพันธ์, อำพร'] },
+      { dateCode: '6 Dec', dateLabel: 'Sun 6 Dec', airport: 'Suvarnabhumi (BKK)', time: '08:00-12:00', type: 'arrivals', keymen: ['Nuttakunz'], volunteers: ['Nasu, Keiko', 'Nasu, Kiyohito', 'กุลธีรพงศ์ธร, นิสาลักษณ์', 'คงทะนงค์, บุญเฮียง', 'ดำสีนิล, บังอร', 'พรจรัส Paully', 'มาลากนก, มาลินี', 'มาลากนก, สริวิภา', 'Tomoae', 'สุกันยา หลีประเสริฐ', 'ผ่องพูน, อำพร', 'วันดี, กนกวรรณ'] },
+      { dateCode: '6 Dec', dateLabel: 'Sun 6 Dec', airport: 'Suvarnabhumi (BKK)', time: '12:00-17:00', type: 'arrivals', keymen: ['Jesus Guerra'], volunteers: ['Johnson, Lynda', 'Peters, Antonea', 'Born, Andreas', 'Born, Helen', 'Harinasuta, Ruechaporn', 'จังทองศิริ, วันทนีย์', 'sarcilla, Rose Marie', 'จันทรา, ศรัญญา', 'จำเริญกิจ, พิมพ์ชนก', 'Romcion Pagaduan', 'เอี่ยมทรัพย์เอนก, ศิริวรรณ', 'พรจรัส Paully', 'สุกันยา หลีประเสริฐ'] },
+      { dateCode: '6 Dec', dateLabel: 'Sun 6 Dec', airport: 'Suvarnabhumi (BKK)', time: '17:00-20:00', type: 'arrivals', keymen: [], volunteers: ['Harris, Deborah', 'Harris, Lloyd', 'Maeteletja, Kemiso', 'Berseneva, Daria', 'Idrovo, Jonathan', 'Harinasuta, Ruechaporn', 'จังทองศิริ, วันทนีย์', 'ลิปิการกุล, วลีรัตน์', 'ไชยวรศิลป์, ปราณี', 'ใจแสง, สามชัย'] },
+      { dateCode: '6 Dec', dateLabel: 'Sun 6 Dec', airport: 'Suvarnabhumi (BKK)', time: '20:00-24:00', type: 'arrivals', keymen: [], volunteers: ['Maeteletja, Kemiso', 'Nielsen, Bo', 'Berseneva, Daria', 'Idrovo, Jonathan', 'สินธุชาติ, สาคร', 'เขียวคำปัน, รุ่งรวี', 'ข้ามประเทศ, จาริน', 'แซ่ตั้ง, วันทนา', 'สมปอง เจาะจิตชื่น', 'อรมรา งามสง่า', 'บุญคำ้, อ้อยใจ', 'บุญค้ำ, ชัยชาญ'] },
 
-      // Wed 16 Dec 2026 (Departures)
-      { dateCode: '16 Dec', dateLabel: 'Wed 16 Dec', airport: 'Suvarnabhumi (BKK)', time: '08:00-10:00', type: 'departures', keymen: [], volunteers: ['Adjei-Okyere, Cecilia', 'Adjei-Okyere, Samuel', 'Keskinen, Pinja', 'Williams, Camille'] },
-      { dateCode: '16 Dec', dateLabel: 'Wed 16 Dec', airport: 'Suvarnabhumi (BKK)', time: '10:00-12:00', type: 'departures', keymen: [], volunteers: ['Ito, Chie (อิโตะ, ชิเอะ)', 'Roper, Lynda', 'Shtoiko, Veronika', 'พงษ์พรหม, ดวงทิพย์'] },
-      { dateCode: '16 Dec', dateLabel: 'Wed 16 Dec', airport: 'Suvarnabhumi (BKK)', time: '12:00-14:00', type: 'departures', keymen: [], volunteers: ['Kellogg, Taylon', 'Shtoiko, Veronika', 'ข้ามประเทศ, จาริน', 'แซ่ตั้ง, วันทนา'] },
-      { dateCode: '16 Dec', dateLabel: 'Wed 16 Dec', airport: 'Suvarnabhumi (BKK)', time: '14:00-16:00', type: 'departures', keymen: [], volunteers: ['Ha, Yeongmyeong', 'Im, Hyuk', 'Kellogg, Taylon', 'Shtoiko, Veronika'] },
-      { dateCode: '16 Dec', dateLabel: 'Wed 16 Dec', airport: 'Suvarnabhumi (BKK)', time: '16:00-18:00', type: 'departures', keymen: [], volunteers: ['Kellogg, Taylon', 'Kyaw Gay, Quet Paw', 'Rimando, Jaykris', 'Shtoiko, Veronika'] },
-      { dateCode: '16 Dec', dateLabel: 'Wed 16 Dec', airport: 'Suvarnabhumi (BKK)', time: '18:00-20:00', type: 'departures', keymen: [], volunteers: ['Greene, Kezia', 'Kellogg, Taylon', 'Lopez, Rubi', 'Shtoiko, Veronika'] },
-      { dateCode: '16 Dec', dateLabel: 'Wed 16 Dec', airport: 'Suvarnabhumi (BKK)', time: '20:00-22:00', type: 'departures', keymen: [], volunteers: ['Greene, Kezia', 'Kellogg, Taylon', 'Lopez, Rubi', 'Shtoiko, Veronika'] },
+      // Mon 7 Dec 2026
+      { dateCode: '7 Dec', dateLabel: 'Mon 7 Dec', airport: 'Suvarnabhumi (BKK)', time: '00:00-04:00', type: 'arrivals', keymen: [], volunteers: ['Norton, Joshua', 'Norton, Karli', 'Cox, Faidra', 'Cox, Lacey', 'Milne, Dannine', 'Milne, Gregory', 'ห้วยใหญ่, สุธิดา', 'ห้วยใหญ่, ไพศาล', 'จุลศิริเสริม, ดุษฎี', 'นิ่มเต็ม, เบญจา'] },
+      { dateCode: '7 Dec', dateLabel: 'Mon 7 Dec', airport: 'Suvarnabhumi (BKK)', time: '04:00-08:00', type: 'arrivals', keymen: [], volunteers: ['ทิมา, สุรีย์', 'เจือจันทร์, บรรจง', 'เจือจันทร์, บัวหลัน', 'มูลกัญญา, พรทุลี', 'ยามี, วันวิสาข์', 'Inatomi, Kikuko', 'Inatomi, Satohiro', 'ผ่องพูน, อำพร', 'วันดี, กนกวรรณ'] },
+      { dateCode: '7 Dec', dateLabel: 'Mon 7 Dec', airport: 'Suvarnabhumi (BKK)', time: '08:00-12:00', type: 'arrivals', keymen: ['Taylon Kellogg'], volunteers: ['Giacon, Giulia', 'Giacon, Nicola', 'Lewis, Wendy', 'Nasu, Keiko', 'Nasu, Kiyohito', '遠藤, 隆子', 'ทองสุก, สำรวย', 'สุขประเสริญ, ณัฏฐพัชร์', 'มาลากนก, มานิตย์', 'มาลากนก, สริวิภา', 'Tomoae'] },
+      { dateCode: '7 Dec', dateLabel: 'Mon 7 Dec', airport: 'Suvarnabhumi (BKK)', time: '12:00-17:00', type: 'arrivals', keymen: ['พรจรัส Paully'], volunteers: ['Banks, Ella', 'Briggs, Hazel', 'Hori, Noriko', '松岡, 千枝', '松岡, 輝充', 'Born, Andreas', 'Born, Helen', 'Diller, David', 'Kosolcharoen, John', 'Kosolcharoen, Julia', 'สุกันยา หลีประเสริฐ', 'นพรัตน์  ทองเลี่ยม', 'นิศราพร  ทองเลี่ยม', 'ชูเกียรติ  เนียมทอง', 'เยาวลักษณ์  เนียมทอง', 'จินดา  ทองเลี่ยม', 'ทองคำ  ธีรพร'] },
+      { dateCode: '7 Dec', dateLabel: 'Mon 7 Dec', airport: 'Suvarnabhumi (BKK)', time: '17:00-20:00', type: 'arrivals', keymen: ['Jesus Guerra'], volunteers: ['Harris, Deborah', 'Harris, Lloyd', 'Nielsen, Bo', 'ชลประเสริฐ, วราพร', 'บุญคำ้, อ้อยใจ', 'บุญค้ำ, ชัยชาญ', 'เดือนเด่นฟ้า, จินดา', 'ทองสุข, ภัทรพล', 'ทองสุข, สมฤดี', 'ภัทโรวาสน์, สุมาภรณ์'] },
+      { dateCode: '7 Dec', dateLabel: 'Mon 7 Dec', airport: 'Suvarnabhumi (BKK)', time: '20:00-24:00', type: 'arrivals', keymen: ['Nuttakunz'], volunteers: ['Ord, Brenda', 'Ord, Ralph', 'Ono, Shuhei', 'Ono, Yuko', 'ฟูยีซีม่า, กลศ', 'ฟูยีซีม่า, โดระกา', 'บุญคำ้, อ้อยใจ', 'บุญค้ำ, ชัยชาญ', 'ทองสุข, ภัทรพล', 'ทองสุข, สมฤดี'] },
 
-      // Thu 17 Dec 2026 (Departures)
-      { dateCode: '17 Dec', dateLabel: 'Thu 17 Dec', airport: 'Suvarnabhumi (BKK)', time: '08:00-10:00', type: 'departures', keymen: [], volunteers: ['Kellogg, Taylon', 'Nasu, Keiko', 'Nasu, Kiyohito'] },
-      { dateCode: '17 Dec', dateLabel: 'Thu 17 Dec', airport: 'Suvarnabhumi (BKK)', time: '10:00-12:00', type: 'departures', keymen: [], volunteers: ['Kellogg, Taylon', 'Kongo, Hayato', 'Kongo, Satomi'] },
-      { dateCode: '17 Dec', dateLabel: 'Thu 17 Dec', airport: 'Suvarnabhumi (BKK)', time: '12:00-14:00', type: 'departures', keymen: [], volunteers: ['Kellogg, Taylon', 'Maneesaeng, Anchalee (มณีแสง, อัญชลี)', 'Motykhlyayeva, Olga'] },
-      { dateCode: '17 Dec', dateLabel: 'Thu 17 Dec', airport: 'Suvarnabhumi (BKK)', time: '14:00-16:00', type: 'departures', keymen: [], volunteers: ['Born, Andreas', 'Born, Helen', 'Shtoiko, Veronika'] },
-      { dateCode: '17 Dec', dateLabel: 'Thu 17 Dec', airport: 'Suvarnabhumi (BKK)', time: '16:00-18:00', type: 'departures', keymen: [], volunteers: ['Kellogg, Taylon', 'Shtoiko, Veronika', 'Yoshimura, Mai'] },
-      { dateCode: '17 Dec', dateLabel: 'Thu 17 Dec', airport: 'Suvarnabhumi (BKK)', time: '18:00-20:00', type: 'departures', keymen: [], volunteers: ['Lopez, Rubi', 'Shtoiko, Veronika'] },
-      { dateCode: '17 Dec', dateLabel: 'Thu 17 Dec', airport: 'Suvarnabhumi (BKK)', time: '20:00-22:00', type: 'departures', keymen: [], volunteers: ['Lopez, Rubi', 'Sagun, Marjorie Mirasol', 'Shtoiko, Veronika'] }
+      // Tue 8 Dec 2026
+      { dateCode: '8 Dec', dateLabel: 'Tue 8 Dec', airport: 'Suvarnabhumi (BKK)', time: '00:00-04:00', type: 'arrivals', keymen: [], volunteers: ['ครัมพลูซ์, แสงเดือน', 'แจ้งสว่าง, ชัชรินทร์', 'ธรรมพิทักษ์คุณ, วิยะดา', 'ธรรมพิพักษ์คุณ, ประพิตร', 'โสภาพันธุ์, เกศวรินทร์ธร'] },
+      { dateCode: '8 Dec', dateLabel: 'Tue 8 Dec', airport: 'Suvarnabhumi (BKK)', time: '04:00-08:00', type: 'arrivals', keymen: [], volunteers: ['Giacon, Giulia', 'Giacon, Nicola', 'จันทร์ทะรัตน์, เตือนใจ', 'เหลืองตรงกิจ, ฟาม', 'แซ่เติ๋น, เฉิ่งเวิ่น'] },
+      { dateCode: '8 Dec', dateLabel: 'Tue 8 Dec', airport: 'Suvarnabhumi (BKK)', time: '08:00-12:00', type: 'arrivals', keymen: ['Taylon Kellogg'], volunteers: ['Hori, Noriko', '遠藤, 隆子', 'Peregrina Perez, Dafne Lucia', 'Trestrail, Ingrid', 'วัฒนากลาง, สุจินดา', 'ห่วงทอง, จินตนา', 'Tukata', 'สุขประเสริญ, ณัฏฐพัชร์', 'มาลาวิภูษิต, สุรีย์', 'อยู่อิ่ม, มาลี'] },
+      { dateCode: '8 Dec', dateLabel: 'Tue 8 Dec', airport: 'Suvarnabhumi (BKK)', time: '12:00-17:00', type: 'arrivals', keymen: ['Jesus Guerra'], volunteers: ['Boser, Lynnette', 'Steiger, Susan', 'Lewis, Wendy', 'Whaley, Lisa', 'Whaley, Michael', 'Nakhet, Chanthala', 'Phommala, Ladthida', 'Ha, Yeongmyeong', 'Im, Hyuk', 'แบล็คเบิร์น, อัครขนิษฐ์', 'พรจรัส Paully', 'สุกันยา หลีประเสริฐ'] },
+      { dateCode: '8 Dec', dateLabel: 'Tue 8 Dec', airport: 'Suvarnabhumi (BKK)', time: '17:00-20:00', type: 'arrivals', keymen: [], volunteers: ['ลิ้มศิริ, ศิริพร', 'วงศ์เพลินจิต, จารุนันท์', 'Tharuesi, Kitsana', 'ปันเทียม, ผ่องศรี', 'ปันเทียม, ภิรมย์'] },
+      { dateCode: '8 Dec', dateLabel: 'Tue 8 Dec', airport: 'Suvarnabhumi (BKK)', time: '20:00-24:00', type: 'arrivals', keymen: [], volunteers: ['Boonman, Thitiparn', 'มูลกัญญา, พรทุลี', 'ยามี, วันวิสาข์', 'Matsumoto, Katsura', 'Canadian Family 1', 'Canadian Family 2', 'Canadian Family 3', 'Canadian Family 4', 'Canadian Family 5'] },
+
+      // Wed 9 Dec 2026
+      { dateCode: '9 Dec', dateLabel: 'Wed 9 Dec', airport: 'Suvarnabhumi (BKK)', time: '00:00-04:00', type: 'arrivals', keymen: [], volunteers: ['ธรรมพิทักษ์คุณ, วิยะดา', 'ธรรมพิพักษ์คุณ, ประพิตร', 'โสภาพันธุ์, เกศวรินทร์ธร', 'กองแก้ว, จริยา', 'นาคพันธ์, อำพร'] },
+      { dateCode: '9 Dec', dateLabel: 'Wed 9 Dec', airport: 'Suvarnabhumi (BKK)', time: '04:00-08:00', type: 'arrivals', keymen: [], volunteers: ['Giacon, Giulia', 'Giacon, Nicola', 'Whaley, Lisa', 'Whaley, Michael', 'Manotham, Latsamee', 'Nakhet, Chanthala', 'Phommala, Ladthida', 'เรือนหน้อย, นิตยา', 'ไชยนาวา, จอมขวัญ', 'ไชยนาวา, อนุพันธ์'] },
+      { dateCode: '9 Dec', dateLabel: 'Wed 9 Dec', airport: 'Suvarnabhumi (BKK)', time: '08:00-12:00', type: 'arrivals', keymen: [], volunteers: ['Ono, Shuhei', 'Ono, Yuko', 'บัวนวล, แสงดาว', 'Leung, Lai King', 'เจนพิทักษ์พงษ์, ประนอม'] },
+      { dateCode: '9 Dec', dateLabel: 'Wed 9 Dec', airport: 'Suvarnabhumi (BKK)', time: '12:00-17:00', type: 'arrivals', keymen: ['Jesus Guerra'], volunteers: ['Boser, Lynnette', 'Broadfoot, Julie', 'Steiger, Susan', 'Opoku, Joshua', 'Opoku, Marlena', 'Yarbenet, Elizabeth', 'Hofstetter, Urai', 'ยิงยนด์, ฤทัยชนก', 'รัตนวิจิตร, บุญยงค์', '鍾, 雪'] },
+      { dateCode: '9 Dec', dateLabel: 'Wed 9 Dec', airport: 'Suvarnabhumi (BKK)', time: '17:00-20:00', type: 'arrivals', keymen: [], volunteers: ['มาลาวิภูษิต, สุรีย์', 'อยู่อิ่ม, มาลี', 'Tharuesi, Kitsana', 'ปันเทียม, ผ่องศรี', 'ปันเทียม, ภิรมย์', 'บุญคำ้, อ้อยใจ', 'บุญค้ำ, ชัยชาญ', 'เดือนเด่นฟ้า, จินดา', 'แสงคำ, อารีย์', 'โอกะ, ซูอิโกะ'] },
+      { dateCode: '9 Dec', dateLabel: 'Wed 9 Dec', airport: 'Suvarnabhumi (BKK)', time: '20:00-24:00', type: 'arrivals', keymen: ['Nuttakunz'], volunteers: ['ทิมา, สุรีย์', 'มูลกัญญา, พรทุลี', 'ยามี, วันวิสาข์'] }
     ];
 
     // 3. FAQ Dataset (Adapted for Airport Greeters)
@@ -963,7 +962,7 @@
             </div>
           `;
 
-        // Keymen Block (when assigned, e.g., Lewandowski, Kamila on Mon 14 Dec 08:00-10:00)
+        // Keymen Block (Greeters Helper mapped as Keyman)
         let keymenHtml = '';
         if (item.keymen.length > 0) {
           const kList = item.keymen.map(k => {
